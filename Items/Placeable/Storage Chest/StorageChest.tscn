@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bboq6s7dqrarl"]
+
+[ext_resource type="Texture2D" uid="uid://bytvhfyq300hb" path="res://Assets/Tile Sets/PlaceableTiles.png" id="1_26bvx"]
+[ext_resource type="Script" uid="uid://b5dhqvgmivkc1" path="res://Items/Placeable/Storage Chest/storage_chest.gd" id="1_ysk5q"]
+[ext_resource type="Script" uid="uid://xo00r8vmyh4o" path="res://Systems/Interaction/interactable.gd" id="2_1wxev"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wpk26"]
+atlas = ExtResource("1_26bvx")
+region = Rect2(0, 32, 16, 16)
+
+[node name="StorageChest" type="Node2D" unique_id=1696275757]
+script = ExtResource("1_ysk5q")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=500142143]
+texture_filter = 1
+texture = SubResource("AtlasTexture_wpk26")
+centered = false
+
+[node name="Interactable" type="Node2D" parent="." unique_id=1359631206]
+position = Vector2(8, 8)
+script = ExtResource("2_1wxev")
+promptText = "Open"
+metadata/_custom_type_script = "uid://xo00r8vmyh4o"

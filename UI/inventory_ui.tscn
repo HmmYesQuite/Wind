@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://dwqyr2rdn3bd4"]
+[gd_scene format=3 uid="uid://dwqyr2rdn3bd4"]
 
 [ext_resource type="Script" uid="uid://cvvg0y0n5t06g" path="res://UI/inventory_ui.gd" id="1_4hlgy"]
 [ext_resource type="PackedScene" uid="uid://byfjrtqyl4q5g" path="res://UI/item_slot.tscn" id="2_l6l0t"]
@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://i7oq26ivami1" path="res://Items/Recipes/Stone Knife.tres" id="8_dgd3g"]
 [ext_resource type="Resource" uid="uid://dxyuletapjbq0" path="res://Items/Recipes/Rope.tres" id="9_ywkq4"]
 [ext_resource type="Resource" uid="uid://bo0qb72073l2s" path="res://Items/Recipes/Rope Bridge.tres" id="10_a273u"]
+[ext_resource type="Resource" uid="uid://bgm4p3r334hry" path="res://Items/Recipes/Storage Chest.tres" id="11_a273u"]
 [ext_resource type="Texture2D" uid="uid://dklpnpa4vq2am" path="res://Assets/Ui assets/CraftingMenu.png" id="11_ywkq4"]
 [ext_resource type="Texture2D" uid="uid://cp10lxi8araen" path="res://Assets/Ui assets/StorageSelector.png" id="12_ywkq4"]
 
@@ -34,12 +35,12 @@ Button/styles/normal = SubResource("StyleBoxFlat_6128g")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l6l0t"]
 
-[node name="InventoryUi" type="CanvasLayer"]
+[node name="InventoryUi" type="CanvasLayer" unique_id=829163051]
 layer = 5
 script = ExtResource("1_4hlgy")
-recipes = Array[ExtResource("2_t6nog")]([ExtResource("3_6128g"), ExtResource("4_7o5sx"), ExtResource("6_nygdy"), ExtResource("5_jn8i4"), ExtResource("7_e1gr2"), ExtResource("8_dgd3g"), ExtResource("9_ywkq4"), ExtResource("10_a273u")])
+recipes = Array[ExtResource("2_t6nog")]([ExtResource("3_6128g"), ExtResource("4_7o5sx"), ExtResource("6_nygdy"), ExtResource("5_jn8i4"), ExtResource("7_e1gr2"), ExtResource("8_dgd3g"), ExtResource("9_ywkq4"), ExtResource("10_a273u"), ExtResource("11_a273u")])
 
-[node name="Root" type="Control" parent="."]
+[node name="Root" type="Control" parent="." unique_id=606150109]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -49,7 +50,7 @@ grow_vertical = 2
 mouse_filter = 2
 theme = SubResource("Theme_7o5sx")
 
-[node name="Background" type="TextureRect" parent="Root"]
+[node name="Background" type="TextureRect" parent="Root" unique_id=1614201579]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -64,7 +65,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("11_ywkq4")
 
-[node name="Tabs" type="TabContainer" parent="Root/Background"]
+[node name="Tabs" type="TabContainer" parent="Root/Background" unique_id=985520719]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -73,10 +74,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_a273u")
-current_tab = 0
+current_tab = 1
 tabs_visible = false
 
-[node name="Crafting" type="MarginContainer" parent="Root/Background/Tabs"]
+[node name="Crafting" type="MarginContainer" parent="Root/Background/Tabs" unique_id=3985780]
+visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
@@ -84,42 +86,41 @@ theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 20
 metadata/_tab_index = 0
 
-[node name="Scroll" type="ScrollContainer" parent="Root/Background/Tabs/Crafting"]
+[node name="Scroll" type="ScrollContainer" parent="Root/Background/Tabs/Crafting" unique_id=36277981]
 layout_mode = 2
 horizontal_scroll_mode = 0
 
-[node name="RecipeList" type="VBoxContainer" parent="Root/Background/Tabs/Crafting/Scroll"]
+[node name="RecipeList" type="VBoxContainer" parent="Root/Background/Tabs/Crafting/Scroll" unique_id=1308100843]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Storage" type="Control" parent="Root/Background/Tabs"]
-visible = false
+[node name="Storage" type="Control" parent="Root/Background/Tabs" unique_id=848666724]
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="Body" type="Control" parent="Root/Background/Tabs/Storage"]
+[node name="Body" type="Control" parent="Root/Background/Tabs/Storage" unique_id=1247974969]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(24, 40)
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="LeftPocket" type="ColorRect" parent="Root/Background/Tabs/Storage/Body"]
+[node name="LeftPocket" type="ColorRect" parent="Root/Background/Tabs/Storage/Body" unique_id=1645075077]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 42.0
+offset_right = 23.0
+offset_bottom = 46.0
+color = Color(1, 1, 1, 0)
+
+[node name="RightPocket" type="ColorRect" parent="Root/Background/Tabs/Storage/Body" unique_id=877177521]
 layout_mode = 0
 offset_left = 25.0
-offset_top = 44.0
+offset_top = 42.0
 offset_right = 29.0
-offset_bottom = 48.0
+offset_bottom = 46.0
 color = Color(1, 1, 1, 0)
 
-[node name="RightPocket" type="ColorRect" parent="Root/Background/Tabs/Storage/Body"]
-layout_mode = 0
-offset_left = 31.0
-offset_top = 44.0
-offset_right = 35.0
-offset_bottom = 48.0
-color = Color(1, 1, 1, 0)
-
-[node name="StorageSelector" type="TextureRect" parent="Root/Background/Tabs/Storage/Body"]
+[node name="StorageSelector" type="TextureRect" parent="Root/Background/Tabs/Storage/Body" unique_id=1346255620]
 unique_name_in_owner = true
 visible = false
 layout_mode = 0
@@ -128,15 +129,15 @@ offset_bottom = 6.0
 mouse_filter = 2
 texture = ExtResource("12_ywkq4")
 
-[node name="Slots" type="Control" parent="Root/Background/Tabs/Storage"]
+[node name="Slots" type="Control" parent="Root/Background/Tabs/Storage" unique_id=1212660514]
 unique_name_in_owner = true
 anchors_preset = 0
-offset_left = 64.0
-offset_top = 28.0
-offset_right = 64.0
-offset_bottom = 28.0
+offset_left = 42.0
+offset_top = 16.0
+offset_right = 42.0
+offset_bottom = 16.0
 
-[node name="CraftingTab" type="Button" parent="Root/Background"]
+[node name="CraftingTab" type="Button" parent="Root/Background" unique_id=2019383352]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 17.0
@@ -146,7 +147,7 @@ offset_bottom = 8.0
 focus_mode = 0
 flat = true
 
-[node name="StorageTab" type="Button" parent="Root/Background"]
+[node name="StorageTab" type="Button" parent="Root/Background" unique_id=1065785940]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 49.0
@@ -156,12 +157,46 @@ offset_bottom = 8.0
 focus_mode = 0
 flat = true
 
-[node name="CursorLayer" type="CanvasLayer" parent="."]
+[node name="ChestPanel" type="Control" parent="Root/Background" unique_id=1868480505]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 78.0
+offset_top = 14.0
+offset_right = -14.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ChestScroll" type="ScrollContainer" parent="Root/Background/ChestPanel" unique_id=226873813]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 0
+offset_right = 68.0
+offset_bottom = 52.0
+horizontal_scroll_mode = 0
+
+[node name="Margin" type="MarginContainer" parent="Root/Background/ChestPanel/ChestScroll" unique_id=1664840702]
+layout_mode = 2
+theme_override_constants/margin_left = 1
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 1
+theme_override_constants/margin_bottom = 1
+
+[node name="ChestSlots" type="Control" parent="Root/Background/ChestPanel/ChestScroll/Margin" unique_id=2126255157]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 1
+
+[node name="CursorLayer" type="CanvasLayer" parent="." unique_id=44789523]
 layer = 7
 
-[node name="Cursor" parent="CursorLayer" instance=ExtResource("2_l6l0t")]
+[node name="Cursor" parent="CursorLayer" unique_id=1672539114 instance=ExtResource("2_l6l0t")]
 unique_name_in_owner = true
-anchors_preset = 0
 offset_left = 0.0
 offset_top = 0.0
 offset_right = 18.0

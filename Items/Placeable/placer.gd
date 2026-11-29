@@ -41,6 +41,13 @@ func _ready() -> void:
 		ghost.visible = false
 	visible = false
 
+func allows_break(builder) -> bool:
+	if not builder.placed.has(mouseCell):
+		return true #check to see if its a tile instead of an object
+	
+	var object = builder.placed[mouseCell]
+	return not object.has_method("can_break") or object.can_break()
+
 
 func _physics_process(delta: float) -> void:
 	player = get_tree().get_first_node_in_group("player")
@@ -95,7 +102,7 @@ func _physics_process(delta: float) -> void:
 		
 		var holding := GameInput.is_action_pressed("use_item")
 		var target : ItemData = builder.item_at(mouseCell)
-		var canBreak := range_check() and target != null and Inventory.can_add(target)
+		var canBreak := range_check() and target != null and Inventory.can_add(target) and allows_break(builder)
 		
 		if not holding or not canBreak or mouseCell != breakCell:
 			stop_breaking()

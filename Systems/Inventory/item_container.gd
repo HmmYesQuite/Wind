@@ -126,3 +126,10 @@ func can_add(item: ItemData) -> bool:
 			return true
 	
 	return false
+
+
+func is_empty() -> bool:
+	for item in slots:
+		if item != null:
+			return false
+	return true

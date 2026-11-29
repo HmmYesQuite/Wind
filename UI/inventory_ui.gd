@@ -1,20 +1,26 @@
 extends CanvasLayer
+class_name InventoryUI
 
 const SLOT_SCENE := preload("res://UI/item_slot.tscn")
 
 const CRAFTING_ART := preload("res://Assets/Ui assets/CraftingMenu.png")
-const STORAGE_ART := preload("res://Assets/Ui assets/StorageMenu.png")
+const STORAGE_UI := preload("res://Assets/Ui assets/StorageMenu.png")
 const TILE_LIGHT := preload("res://Assets/Ui assets/StorageTileLight.png")
 const TILE_DARK := preload("res://Assets/Ui assets/StorageTileDark.png")
 const TILE_BACKGROUND := preload("res://Assets/Ui assets/StorageTileBackground.png")
 const ARROW := preload("res://Assets/Ui assets/CraftingArrow.png")
+const CHEST_UI := preload("res://Assets/Ui assets/StorageChestUI.png")
+
+const COLUMNS := 2
+const CHEST_COLUMNS := 4
+
 
 @onready var body: Control = %Body
 @onready var slotGrid: Control = %Slots
 @onready var storageSelector: TextureRect = %StorageSelector
 @onready var background: TextureRect = $Root/Background
 @onready var tabs: TabContainer = %Tabs
-@onready var scroll: ScrollContainer = $Root/Background/Tabs/Crafting/Scroll
+@onready var recipeScroll: ScrollContainer = $Root/Background/Tabs/Crafting/Scroll
 
 @onready var cursorLayer: CanvasLayer = $CursorLayer
 @onready var cursorSlot: ItemSlot = %Cursor
@@ -22,14 +28,26 @@ const ARROW := preload("res://Assets/Ui assets/CraftingArrow.png")
 @export var recipes: Array[Recipe] = []
 @onready var recipeList: VBoxContainer = %RecipeList
 
+@onready var chestPanel: Control = %ChestPanel
+@onready var chestScroll: ScrollContainer = %ChestScroll
+@onready var chestSlots: Control = %ChestSlots
+var chest: StorageChest = null
+
+
 var shownPart := ""
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
+	add_to_group("inventory_ui")
+	
 	visible = false
 	cursorLayer.visible = false
 	tabs.tabs_visible = false
+	chestPanel.visible = false
+	
+	
 	
 	%CraftingTab.pressed.connect(open_tab.bind(0))
 	%StorageTab.pressed.connect(open_tab.bind(1))
@@ -45,7 +63,26 @@ func _ready() -> void:
 	refresh()
 	Inventory.return_cursor()
 	
-	style_scrollbar()
+	style_scrollbar(recipeScroll)
+	style_scrollbar(chestScroll)
+
+
+func open() -> void:
+	visible = true
+	cursorLayer.visible = true
+	GameInput.blocked = true
+	refresh()
+
+
+func close() -> void:
+	visible = false
+	cursorLayer.visible = false
+	GameInput.blocked = false
+	Inventory.return_cursor()
+	
+	if chest != null:
+		close_chest()
+
 
 func show_part(part: String) -> void:
 	shownPart = part
@@ -59,30 +96,31 @@ func open_tab(index: int) -> void:
 	if index == 0:
 		background.texture = CRAFTING_ART
 	else:
-		background.texture = STORAGE_ART
+		background.texture = STORAGE_UI
 
 
 func _input(event: InputEvent) -> void:
-	
 	if event.is_action_pressed("inventory"):
 		
-		visible = not visible
-		cursorLayer.visible = visible
 		if visible:
-			refresh()
-		if not visible:
-			Inventory.return_cursor()
+			close()
+		else:
+			open()
 		
-		GameInput.blocked = visible
 		
 		get_viewport().set_input_as_handled()
+	
+	elif visible and event.is_action_pressed("pause"):
+		close()
+		get_viewport().set_input_as_handled()
+		
 
 func _exit_tree() -> void:
 	GameInput.blocked = false
 	
 
 
-func fill_slots(box: Control, container: ItemContainer) -> void:
+func fill_slots(box: Control, container: ItemContainer, columns: int = COLUMNS) -> void:
 	for child in box.get_children():
 		child.queue_free()
 		
@@ -92,18 +130,18 @@ func fill_slots(box: Control, container: ItemContainer) -> void:
 		
 		back.texture = TILE_BACKGROUND
 		back.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		back.position = slot_position(i) - Vector2(1, 1)
+		back.position = slot_position(i, columns) - Vector2(1, 1)
 		box.add_child(back)
 	
 	for i in container.slots.size():
 		var slot: ItemSlot = SLOT_SCENE.instantiate()
 		
 		box.add_child(slot)
-		slot.position = slot_position(i)
+		slot.position = slot_position(i, columns)
 		slot.custom_minimum_size = Vector2(16, 16)
 		var style := StyleBoxTexture.new()
-		var column := i % 4
-		var row := int(i / 4.0)
+		var column := i % columns
+		var row := int(i / float(columns))
 		
 		style.texture = TILE_DARK if (column + row) % 2 == 0 else TILE_LIGHT
 		
@@ -112,13 +150,19 @@ func fill_slots(box: Control, container: ItemContainer) -> void:
 		slot.index = i
 		slot.show_item(container.slots[i], container.counts[i])
 
-func slot_position(i: int) -> Vector2:
-	return Vector2(i % 4, int(i / 4.0)) * 16
+func slot_position(i: int, columns: int) -> Vector2:
+	return Vector2(i % columns, int(i / float(columns))) * 16
 
 func refresh() -> void:
 	
 	if shownPart != "":
 		fill_slots(slotGrid, Inventory.pockets[shownPart])
+		
+	if chest != null:
+		fill_slots(chestSlots, chest.container, CHEST_COLUMNS)
+		
+		var rows := ceili(chest.container.slots.size() / float(CHEST_COLUMNS))
+		chestSlots.custom_minimum_size = Vector2(CHEST_COLUMNS, rows) * 16
 	
 	cursorSlot.show_item(Inventory.cursor.slots[0], Inventory.cursor.counts[0])
 	fill_recipes()
@@ -184,8 +228,10 @@ func make_icon(row: HBoxContainer, item: ItemData, count: int) -> ItemSlot:
 	slot.show_item(item, count)
 	return slot
 
-func style_scrollbar() -> void:
-	var bar := scroll.get_v_scroll_bar()
+func style_scrollbar(target: ScrollContainer) -> void:
+	#works with any scroll bar
+	
+	var bar := target.get_v_scroll_bar()
 	bar.add_theme_stylebox_override("scroll", pixel_box(Color("3d3333"), 2))
 	bar.add_theme_stylebox_override("scroll_focus", pixel_box(Color("3d3333"), 2))
 	bar.add_theme_stylebox_override("grabber", pixel_box(Color("6b544f"), 0))
@@ -201,3 +247,30 @@ func pixel_box(color: Color, width: int) -> StyleBoxFlat:
 	box.content_margin_left = width
 	box.content_margin_right = width
 	return box
+
+
+func open_chest(target: StorageChest) -> void:
+	chest = target
+	
+	
+	chestPanel.visible = true
+	
+	%CraftingTab.visible = false
+	%StorageTab.visible = false
+	
+	open_tab(1)
+	background.texture = CHEST_UI
+	if shownPart == "":
+		show_part("LeftPocket") #need to change when changing default inventory containers
+	
+	open()
+
+func close_chest() -> void:
+	chest = null
+	chestPanel.visible = false
+	%CraftingTab.visible = true
+	%StorageTab.visible = true
+	
+	background.texture = STORAGE_UI
+	SaveManager.request_save()
+	
