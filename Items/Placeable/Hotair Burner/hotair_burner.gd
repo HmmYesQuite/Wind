@@ -46,6 +46,16 @@ func add_fuel(item: ItemData) -> bool:
 		return true
 	return false
 
+func on_broken() -> void:
+	if fuelItem == null:
+		return
+	
+	for i in fuelCount:
+		Inventory.add_item(fuelItem) # returns all the fuel items to the player, eventually set up a better way of this
+	
+	fuelCount = 0
+	fuelItem = null
+
 
 func _physics_process(delta: float) -> void:
 	

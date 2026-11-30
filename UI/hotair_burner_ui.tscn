@@ -45,7 +45,7 @@ offset_bottom = 48.0
 texture = ExtResource("5_oyv2h")
 
 [node name="LiftMarker" type="TextureRect" parent="Panel" unique_id=677442827]
-modulate = Color(1, 0.37300003, 0.00999999, 1)
+modulate = Color(1, 0.37300003, 0.00999999, 0.56078434)
 layout_mode = 0
 offset_left = 44.0
 offset_top = 32.0

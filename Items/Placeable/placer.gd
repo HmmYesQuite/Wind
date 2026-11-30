@@ -192,7 +192,7 @@ func can_place() -> bool:
 		
 		var connectedY := topLeft.y + size.y
 		if item.placeConnectedTo != 1:
-			connectedY = topLeft.y -2
+			connectedY = topLeft.y - 1
 		
 		
 		for x in range(topLeft.x, topLeft.x + size.x):

@@ -75,14 +75,21 @@ func remove_item(item: ItemData, amount: int) -> bool:
 	
 	return true
 
-func return_cursor() -> void:
+func return_cursor(extra: ItemContainer) -> void:
 	var item := cursor.slots[0]
 	var count := cursor.counts[0]
 	if item == null:
 		return
-	cursor.remove_item(item, count)
+	
+	
 	for n in count:
-		add_item(item)
+		if add_item(item) or (extra != null and extra.add_item(item)):
+			cursor.remove_item(item, 1)
+		else:
+			break
+	
+	
+	
 
 func can_craft(recipe: Recipe) -> bool:
 	if recipe.needsWorkbench and not near_workbench():

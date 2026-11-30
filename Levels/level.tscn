@@ -109,6 +109,10 @@ cloudSpacing = 32.0
 cloudScale = 2.0
 waveLength = 240.0
 
+[node name="DayNight" type="CanvasModulate" parent="Atmosphere" unique_id=696058520 groups=["day_night"]]
+script = ExtResource("30_3fdi5")
+colors = SubResource("Gradient_3fdi5")
+
 [node name="PlayerVisual" parent="." unique_id=1028098257 instance=ExtResource("2_wav5q")]
 position = Vector2(0, -12)
 
@@ -139,10 +143,6 @@ visible = false
 
 [node name="BlueprintUi" parent="." unique_id=1707691064 instance=ExtResource("32_vawf4")]
 visible = false
-
-[node name="DayNight" type="CanvasModulate" parent="." unique_id=696058520 groups=["day_night"]]
-script = ExtResource("30_3fdi5")
-colors = SubResource("Gradient_3fdi5")
 
 [node name="Mountain" type="Node2D" parent="." unique_id=262829705]
 

@@ -61,7 +61,7 @@ func _ready() -> void:
 	Hotbar.changed.connect(refresh)
 	Inventory.cursor.changed.connect(refresh)
 	refresh()
-	Inventory.return_cursor()
+	Inventory.return_cursor(chest.container if chest != null else null)
 	
 	style_scrollbar(recipeScroll)
 	style_scrollbar(chestScroll)
@@ -78,7 +78,7 @@ func close() -> void:
 	visible = false
 	cursorLayer.visible = false
 	GameInput.blocked = false
-	Inventory.return_cursor()
+	Inventory.return_cursor(chest.container if chest != null else null)
 	
 	if chest != null:
 		close_chest()
