@@ -28,28 +28,17 @@
 [ext_resource type="PackedScene" uid="uid://dwqyr2rdn3bd4" path="res://UI/inventory_ui.tscn" id="23_1sae0"]
 [ext_resource type="Resource" uid="uid://2rrxkygd64qi" path="res://Items/Uniques/Pocket Watch.tres" id="23_nflnv"]
 [ext_resource type="Resource" uid="uid://b5ppq8nujfruu" path="res://Items/Uniques/Unique Coin.tres" id="24_3kmy4"]
-[ext_resource type="PackedScene" uid="uid://cvpqbls6w4ifh" path="res://Props/TileProps/Lantern/Lantern.tscn" id="25_papoo"]
-[ext_resource type="Script" uid="uid://ckjts2sxaj8xq" path="res://Items/recipe.gd" id="29_ysn1r"]
-[ext_resource type="Resource" uid="uid://ia630xkfjyom" path="res://Items/Recipes/Fishing Rod.tres" id="30_2etax"]
 [ext_resource type="Script" uid="uid://cdsdqso1ljom5" path="res://Levels/day_night.gd" id="30_3fdi5"]
-[ext_resource type="Resource" uid="uid://gto5ylxl6ngq" path="res://Items/Recipes/Workbench.tres" id="31_5c6r3"]
-[ext_resource type="Resource" uid="uid://bole7uwcg7cgj" path="res://Items/Recipes/Wood Platform.tres" id="32_eod1j"]
 [ext_resource type="TileSet" uid="uid://cfjw2fd8k4mdc" path="res://Assets/wind_tileset.tres" id="32_pf7nj"]
 [ext_resource type="PackedScene" uid="uid://desps6wn5jvmq" path="res://UI/blueprint_ui.tscn" id="32_vawf4"]
-[ext_resource type="Resource" uid="uid://cgbl24pg3sv7l" path="res://Items/Recipes/Wood Frame.tres" id="33_3o7ty"]
 [ext_resource type="PackedScene" uid="uid://cji67hnohg1f1" path="res://UI/hotair_burner_ui.tscn" id="33_pf7nj"]
-[ext_resource type="Resource" uid="uid://dgnu1c26se6kb" path="res://Items/Recipes/Stone Axe.tres" id="34_ply2f"]
 [ext_resource type="Script" uid="uid://b6a3pxx22yl47" path="res://Levels/terrain_generator.gd" id="34_tse5p"]
 [ext_resource type="Script" uid="uid://vyct0mktwlxs" path="res://Terrain/Cliff/CliffPieces/cliff_piece.gd" id="35_33l6c"]
-[ext_resource type="Resource" uid="uid://i7oq26ivami1" path="res://Items/Recipes/Stone Knife.tres" id="35_oqntg"]
 [ext_resource type="Resource" uid="uid://bnibxotsoerrs" path="res://Terrain/Cliff/CliffPieces/piece_0_0.tres" id="35_t2rts"]
 [ext_resource type="Resource" uid="uid://clm5wgi8b51pa" path="res://Terrain/Cliff/CliffPieces/piece_0_1.tres" id="36_4j6tw"]
-[ext_resource type="Resource" uid="uid://dxyuletapjbq0" path="res://Items/Recipes/Rope.tres" id="36_n3ayw"]
 [ext_resource type="Resource" uid="uid://dwk3mxf5ayp0e" path="res://Terrain/Cliff/CliffPieces/piece_0_2.tres" id="37_deov6"]
-[ext_resource type="Resource" uid="uid://bo0qb72073l2s" path="res://Items/Recipes/Rope Bridge.tres" id="37_p4cle"]
 [ext_resource type="Resource" uid="uid://cxhwpsr62do2a" path="res://Terrain/Cliff/CliffPieces/piece_1_0.tres" id="38_8usd7"]
 [ext_resource type="Resource" uid="uid://de3acrs5gfdrs" path="res://Terrain/Cliff/CliffPieces/piece_0_3.tres" id="38_41m28"]
-[ext_resource type="Resource" uid="uid://dvgq1vqo07xjq" path="res://Items/Recipes/Hotair Burner.tres" id="38_n087y"]
 [ext_resource type="Resource" uid="uid://4gn8hn23y3n6" path="res://Terrain/Cliff/CliffPieces/piece_0_4.tres" id="50_2etax"]
 
 [sub_resource type="Gradient" id="Gradient_3fdi5"]
@@ -131,12 +120,6 @@ target = NodePath("../PlayerVisual")
 
 [node name="StarterShip" parent="." unique_id=1304830959 groups=["persist"] instance=ExtResource("21_1sae0")]
 
-[node name="Lantern" parent="StarterShip/Props" index="0" unique_id=1733964767 instance=ExtResource("25_papoo")]
-position = Vector2(28, -28)
-
-[node name="Lantern2" parent="StarterShip/Props" index="1" unique_id=1720203208 instance=ExtResource("25_papoo")]
-position = Vector2(-28, -28)
-
 [node name="PlayerBody" parent="StarterShip/Zone" index="1" unique_id=1155073749 node_paths=PackedStringArray("visual") instance=ExtResource("4_uhyyw")]
 process_physics_priority = 1
 position = Vector2(0, -8)
@@ -148,7 +131,6 @@ inventoryUi = NodePath("../InventoryUi")
 
 [node name="InventoryUi" parent="." unique_id=607908678 instance=ExtResource("23_1sae0")]
 visible = false
-recipes = Array[ExtResource("29_ysn1r")]([ExtResource("30_2etax"), ExtResource("31_5c6r3"), ExtResource("32_eod1j"), ExtResource("33_3o7ty"), ExtResource("34_ply2f"), ExtResource("35_oqntg"), ExtResource("36_n3ayw"), ExtResource("37_p4cle"), ExtResource("38_n087y")])
 
 [node name="PauseMenu" parent="." unique_id=1508378115 instance=ExtResource("17_jjxhf")]
 

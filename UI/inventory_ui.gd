@@ -3,7 +3,7 @@ class_name InventoryUI
 
 const SLOT_SCENE := preload("res://UI/item_slot.tscn")
 
-const CRAFTING_ART := preload("res://Assets/Ui assets/CraftingMenu.png")
+const CRAFTING_UI := preload("res://Assets/Ui assets/CraftingMenu.png")
 const STORAGE_UI := preload("res://Assets/Ui assets/StorageMenu.png")
 const TILE_LIGHT := preload("res://Assets/Ui assets/StorageTileLight.png")
 const TILE_DARK := preload("res://Assets/Ui assets/StorageTileDark.png")
@@ -94,13 +94,19 @@ func show_part(part: String) -> void:
 func open_tab(index: int) -> void:
 	tabs.current_tab = index
 	if index == 0:
-		background.texture = CRAFTING_ART
+		background.texture = CRAFTING_UI
+	elif chest != null:
+		background.texture = CHEST_UI
 	else:
 		background.texture = STORAGE_UI
-
+	
+	chestPanel.visible = chest != null and index == 1
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory"):
+		if not visible and GameInput.blocked:
+			return # for when another ui is open
+		
 		
 		if visible:
 			close()
@@ -252,14 +258,8 @@ func pixel_box(color: Color, width: int) -> StyleBoxFlat:
 func open_chest(target: StorageChest) -> void:
 	chest = target
 	
-	
-	chestPanel.visible = true
-	
-	%CraftingTab.visible = false
-	%StorageTab.visible = false
-	
 	open_tab(1)
-	background.texture = CHEST_UI
+	
 	if shownPart == "":
 		show_part("LeftPocket") #need to change when changing default inventory containers
 	
@@ -267,10 +267,7 @@ func open_chest(target: StorageChest) -> void:
 
 func close_chest() -> void:
 	chest = null
-	chestPanel.visible = false
-	%CraftingTab.visible = true
-	%StorageTab.visible = true
+	open_tab(tabs.current_tab)
 	
-	background.texture = STORAGE_UI
 	SaveManager.request_save()
 	

@@ -129,8 +129,11 @@ func give_starting_items() -> void:
 		Hotbar.add_item(preload("res://Items/Placeable/Hotair Burner/HotairBurner.tres"))
 		Inventory.add_item(preload("res://Items/Tools/Knifes/StoneKnife.tres"))
 		Hotbar.add_item(preload("res://Items/Placeable/Storage Chest/StorageChest.tres"))
+		for i in 2:
+			Inventory.add_item(preload("res://Items/Placeable/Lantern/Lantern.tres"))
+		
 		for i in 8:
-			Hotbar.add_item(preload("res://Items/Placeable/Rope/RopeBridge.tres"))
+			Inventory.add_item(preload("res://Items/Placeable/Rope/RopeBridge.tres"))
 			Inventory.add_item(preload("res://Items/Placeable/Rope/Rope.tres"))
 			Inventory.add_item(preload("res://Items/Blocks/WoodFrame.tres"))
 			Inventory.add_item(preload("res://Items/Blocks/WoodPlatform.tres"))

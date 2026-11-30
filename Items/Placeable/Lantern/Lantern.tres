@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b5hgkio4ag6dk"]
+
+[ext_resource type="PackedScene" uid="uid://dtgo6n5xxv64b" path="res://Items/Placeable/placer.tscn" id="1_w1qrg"]
+[ext_resource type="Texture2D" uid="uid://b7rk2pcpf5hoo" path="res://Assets/Tile Sets/ItemSpriteSheet.png" id="2_umr3c"]
+[ext_resource type="PackedScene" uid="uid://cvpqbls6w4ifh" path="res://Props/TileProps/Lantern/Lantern.tscn" id="3_pye57"]
+[ext_resource type="Script" uid="uid://bx4s8uqq5gh5e" path="res://Items/item_data.gd" id="4_3e4ag"]
+[ext_resource type="Texture2D" uid="uid://buo7gs8xsvhld" path="res://Assets/Tile Sets/WindTileSet.png" id="5_pye57"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vugub"]
+atlas = ExtResource("2_umr3c")
+region = Rect2(64, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pye57"]
+atlas = ExtResource("5_pye57")
+region = Rect2(0, 24, 8, 8)
+
+[resource]
+script = ExtResource("4_3e4ag")
+itemName = "Lantern"
+icon = SubResource("AtlasTexture_vugub")
+worldSpaceTexture = SubResource("AtlasTexture_pye57")
+heldScene = ExtResource("1_w1qrg")
+weight = 4.0
+maxStack = 6
+placeScene = ExtResource("3_pye57")
+placeConnectedTo = -1
+metadata/_custom_type_script = "uid://bx4s8uqq5gh5e"

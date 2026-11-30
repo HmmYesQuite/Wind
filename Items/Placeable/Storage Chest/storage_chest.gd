@@ -19,9 +19,19 @@ func _interactor(interactor: Node) -> void:
 	var ui: InventoryUI = get_tree().get_first_node_in_group("inventory_ui")
 	ui.open_chest(self)
 
+func on_broken() -> void:
+	
+	for i in container.slots.size():
+		var item := container.slots[i]
+		
+		if item == null: #right now only the items that will fit in the inventory will fill it in. The others just get deleted. This will be changed soon
+			continue
+		
+		for n in container.counts[i]:
+			Inventory.add_item(item)
+	
+	container.clear()
 
-func cat_break() -> bool:
-	return container.is_empty()
 
 func to_save() -> Dictionary:
 	return { "slots": container.to_save() }

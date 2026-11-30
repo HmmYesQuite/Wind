@@ -13,7 +13,9 @@
 [ext_resource type="Resource" uid="uid://bo0qb72073l2s" path="res://Items/Recipes/Rope Bridge.tres" id="10_a273u"]
 [ext_resource type="Resource" uid="uid://bgm4p3r334hry" path="res://Items/Recipes/Storage Chest.tres" id="11_a273u"]
 [ext_resource type="Texture2D" uid="uid://dklpnpa4vq2am" path="res://Assets/Ui assets/CraftingMenu.png" id="11_ywkq4"]
+[ext_resource type="Resource" uid="uid://c85gxkh4ckl73" path="res://Items/Recipes/Lantern.tres" id="12_q4wdp"]
 [ext_resource type="Texture2D" uid="uid://cp10lxi8araen" path="res://Assets/Ui assets/StorageSelector.png" id="12_ywkq4"]
+[ext_resource type="Resource" uid="uid://dvgq1vqo07xjq" path="res://Items/Recipes/Hotair Burner.tres" id="13_hj6le"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t6nog"]
 content_margin_left = 2.0
@@ -38,7 +40,7 @@ Button/styles/normal = SubResource("StyleBoxFlat_6128g")
 [node name="InventoryUi" type="CanvasLayer" unique_id=829163051]
 layer = 5
 script = ExtResource("1_4hlgy")
-recipes = Array[ExtResource("2_t6nog")]([ExtResource("3_6128g"), ExtResource("4_7o5sx"), ExtResource("6_nygdy"), ExtResource("5_jn8i4"), ExtResource("7_e1gr2"), ExtResource("8_dgd3g"), ExtResource("9_ywkq4"), ExtResource("10_a273u"), ExtResource("11_a273u")])
+recipes = Array[ExtResource("2_t6nog")]([ExtResource("3_6128g"), ExtResource("4_7o5sx"), ExtResource("6_nygdy"), ExtResource("5_jn8i4"), ExtResource("7_e1gr2"), ExtResource("8_dgd3g"), ExtResource("9_ywkq4"), ExtResource("10_a273u"), ExtResource("11_a273u"), ExtResource("12_q4wdp"), ExtResource("13_hj6le")])
 
 [node name="Root" type="Control" parent="." unique_id=606150109]
 layout_mode = 3
@@ -74,11 +76,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_a273u")
-current_tab = 1
+current_tab = 0
 tabs_visible = false
 
 [node name="Crafting" type="MarginContainer" parent="Root/Background/Tabs" unique_id=3985780]
-visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
@@ -95,6 +96,7 @@ unique_name_in_owner = true
 layout_mode = 2
 
 [node name="Storage" type="Control" parent="Root/Background/Tabs" unique_id=848666724]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 

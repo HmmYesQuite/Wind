@@ -142,12 +142,18 @@ func _physics_process(delta: float) -> void:
 				ghost.reset_physics_interpolation()
 		
 		if breakProgress >= 1:
+			
+			var broken = breakingThing
 			var gotItem: ItemData = builder.break_at(mouseCell)
 			breakProgress = 0
 			breakingThing = null
 			ghost.visible = false
 			if gotItem != null:
 				Inventory.add_item(gotItem)
+				
+				if broken != null and broken.has_method("on_broken"):
+					broken.on_broken()
+				
 				SaveManager.request_save()
 		
 		
@@ -184,11 +190,9 @@ func can_place() -> bool:
 	
 	if not item.placesTiles:
 		
-		var connectedY := mouseCell.y
+		var connectedY := topLeft.y + size.y
 		if item.placeConnectedTo != 1:
-			connectedY -= 2
-		else:
-			connectedY += 1
+			connectedY = topLeft.y -2
 		
 		
 		for x in range(topLeft.x, topLeft.x + size.x):
