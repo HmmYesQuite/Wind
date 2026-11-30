@@ -14,6 +14,9 @@ class_name DebrisSpawner
 @export var depthMin: float = 6.0
 @export var depthMax: float = 30.0
 
+@export var cloudLayer: CloudLayer
+@export var activeRange: float = 300.0
+
 var spawned: Array[Debris] = []
 var timer: float = 1.0
 
@@ -30,9 +33,12 @@ func _physics_process(delta: float) -> void:
 		var debris := spawned[i]
 		if not is_instance_valid(debris):
 			spawned.remove_at(i)
-		elif not debris.hooked and absf(debris.global_position.x - camPos.x) > despawnDistance:
+		elif not debris.hooked and (absf(debris.global_position.x - camPos.x) > despawnDistance or absf(debris.global_position.y - camPos.y) > despawnDistance):
 			debris.queue_free()
 			spawned.remove_at(i)
+	
+	if cloudLayer != null and absf(cloudLayer.global_position.y - camPos.y) > activeRange:
+		return
 	
 	timer -= delta
 	if timer > 0.0 or spawned.size() >= maxDebris:
@@ -40,6 +46,17 @@ func _physics_process(delta: float) -> void:
 	timer = randf_range(spawnIntervalMin, spawnIntervalMax)
 	spawn(camPos, halfView)
 
+
+func layer_at(x: float) -> CloudLayer:
+	if cloudLayer != null:
+		return cloudLayer if cloudLayer.covers_x(x) else null
+	
+	for node in get_tree().get_nodes_in_group("cloudLayers"):
+		var candidate := node as CloudLayer
+		if candidate != null and candidate.covers_x(x):
+			return candidate
+			
+	return null
 
 func spawn(campPos: Vector2, halfView: float) -> void:
 	
@@ -62,13 +79,6 @@ func spawn(campPos: Vector2, halfView: float) -> void:
 	add_child(debris)
 	spawned.append(debris)
 
-
-func layer_at(x: float) -> CloudLayer:
-	for node in get_tree().get_nodes_in_group("cloudLayers"):
-		var candidate := node as CloudLayer
-		if candidate != null and candidate.covers_x(x):
-			return candidate
-	return null
 
 func pick_item() -> ItemData:
 	var total := 0.0

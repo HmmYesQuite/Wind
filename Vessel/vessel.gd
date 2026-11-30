@@ -19,8 +19,6 @@ var balloonLift: float = 0.0
 
 var propCount: int = 0
 
-var balloonLiftMultiplier: float = 1.0 # min of 0 for no lift, it just has normal weight
-#max of 1 for multiplier of 2. each ballon allready has lift of 2 so make sure to subtract 1 (actual block weight)
 
 var placed: Dictionary[Vector2i, Node2D] = {}
 var builtCell: Dictionary[Vector2i, ItemData] = {}
@@ -80,9 +78,6 @@ func rebuild_collision() -> void:
 			collisionPolys.append(poly)
 	mass = maxf(1.0, collisionPolys.size() * massPerTile)
 
-func set_lift_multiplier(value: float) -> void:
-	balloonLiftMultiplier = clampf(value, 0.0 , 2.0)
-	
 
 func get_lift_multiplier() -> float:
 	var extra := 0.0
