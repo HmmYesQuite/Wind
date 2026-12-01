@@ -22,7 +22,9 @@ To break a block or object you placed, hold down the left mouse button on it; af
 
 To place new ships, use the blueprint table to pick a prefab to place in the world.
 
-To use the Hot Air Burner, interact with E, it lets you increase or decrease the lift. Lift is currently by default at max.
+Chests can be used to store items; breaking them will put the items back in your inventory; overflow will be deleted.
+
+To use the Hot Air Burner, interact with E, it lets you increase or decrease the lift. You have to add fuel to it so it burns; press items at the top right (these are from your inventory) to add them to the burn slot at the bottom right.
 
 Esc will open the pause menu
 
@@ -37,6 +39,24 @@ Pressing F3 will skip ahead a bit in the day.
 
 
 Most recent devlog summary:
+
+WEEK 6:
+
+Changes:
+
+Save system - The save system got the upgrade it deserved. Before, I would have to create a new function for every new system in the game that I wanted to be saved; now it's infinitely simpler. I was using a JSON file before to save the files, but this just added complications; I would have to convert strings to integers all the time, which was a pain. The new system allows me to just set an @export_storage var for any variables I want saved. For the more complex things that need to get saved, like terrain and the ships, I still have to use a to_save and load_save function, but there weren't really any better options.
+
+Hotair Burner - Hooked up the UI and logic; it works now. There is a bar on the left that shows the lift, and you can adjust the target lift with the buttons. To have it actually do anything, there needs to be fuel in it. Click the wood in the top right to add some from your inventory. Each piece of fuel only burns for a certain amount of time.
+
+Rope -  Rope now breaks if there is too much strain on it, they have a max distance, anything past this distance will turn the rope red and eventually snap. You will not get the rope back if it snaps.
+
+Chests - Chests are a new placable object. You can interact with them by pressing e. You can drag items from your inventory to the chest inventory. The chest data gets saved in the save system. If you break the chest, it puts the items into your inventory. Any overflow gets deleted (will be changed later).
+
+Lanterns - Lanterns can now be placed, crafted, and interacted with. The default ship no longer spawns with two lanterns.
+
+Other changes include a lot of new artwork for stuff like the chest and hotair burner UI. There were a lot of bug fixes from the new changes.
+
+
 
 WEEK 5:
 
@@ -53,6 +73,7 @@ Hot air Burner - There is a new object you can place on the vessels. Its main go
 Cleanup - changed some outdated values and variable names.
 
 Save system - added the terrain, and placing/ breaking to the save system.
+
 
 
 WEEK 4:
