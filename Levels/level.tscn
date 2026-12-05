@@ -33,13 +33,8 @@
 [ext_resource type="PackedScene" uid="uid://desps6wn5jvmq" path="res://UI/blueprint_ui.tscn" id="32_vawf4"]
 [ext_resource type="PackedScene" uid="uid://cji67hnohg1f1" path="res://UI/hotair_burner_ui.tscn" id="33_pf7nj"]
 [ext_resource type="Script" uid="uid://b6a3pxx22yl47" path="res://Levels/terrain_generator.gd" id="34_tse5p"]
-[ext_resource type="Script" uid="uid://vyct0mktwlxs" path="res://Terrain/Cliff/CliffPieces/cliff_piece.gd" id="35_33l6c"]
-[ext_resource type="Resource" uid="uid://bnibxotsoerrs" path="res://Terrain/Cliff/CliffPieces/piece_0_0.tres" id="35_t2rts"]
-[ext_resource type="Resource" uid="uid://clm5wgi8b51pa" path="res://Terrain/Cliff/CliffPieces/piece_0_1.tres" id="36_4j6tw"]
-[ext_resource type="Resource" uid="uid://dwk3mxf5ayp0e" path="res://Terrain/Cliff/CliffPieces/piece_0_2.tres" id="37_deov6"]
-[ext_resource type="Resource" uid="uid://cxhwpsr62do2a" path="res://Terrain/Cliff/CliffPieces/piece_1_0.tres" id="38_8usd7"]
-[ext_resource type="Resource" uid="uid://de3acrs5gfdrs" path="res://Terrain/Cliff/CliffPieces/piece_0_3.tres" id="38_41m28"]
-[ext_resource type="Resource" uid="uid://4gn8hn23y3n6" path="res://Terrain/Cliff/CliffPieces/piece_0_4.tres" id="50_2etax"]
+[ext_resource type="Script" uid="uid://vyct0mktwlxs" path="res://Terrain/Cliff/cliff_piece.gd" id="35_33l6c"]
+[ext_resource type="Resource" uid="uid://bo1hvi3kbjmf8" path="res://Terrain/Cliff/CliffPieces/CliffSide1.tres" id="35_t2rts"]
 
 [sub_resource type="Gradient" id="Gradient_3fdi5"]
 offsets = PackedFloat32Array(0, 0.16346154, 0.50961536, 0.6682692, 0.8798077, 0.9423077, 1)
@@ -145,13 +140,12 @@ visible = false
 visible = false
 
 [node name="Mountain" type="Node2D" parent="." unique_id=262829705]
+position = Vector2(32, 0)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Mountain" unique_id=855504624]
 tile_set = ExtResource("32_pf7nj")
 script = ExtResource("34_tse5p")
-pieces = Array[ExtResource("35_33l6c")]([ExtResource("35_t2rts"), ExtResource("36_4j6tw"), ExtResource("37_deov6"), ExtResource("38_41m28"), ExtResource("50_2etax")])
-height = 24
-centerTile = ExtResource("38_8usd7")
+pieces = Array[ExtResource("35_33l6c")]([ExtResource("35_t2rts")])
 
 [node name="Props" type="Node2D" parent="Mountain/TileMapLayer" unique_id=1784093196]
 

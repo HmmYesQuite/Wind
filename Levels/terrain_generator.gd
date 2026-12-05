@@ -2,12 +2,13 @@ extends HullLayer
 class_name TerrainGenerator
 
 @export var pieces: Array[CliffPiece] = []
-@export var height: int = 20
-@export var pieceSize := Vector2i(16, 16)
-@export var centerTile: CliffPiece
+@export var cliffHeight: int = 384
+@export var bottomRow: int = 16
+@export var fillSource: int = 0
+@export var fillTile := Vector2i(8, 1)
 @onready var buildLayer: HullLayer = self
 
-var grid: Dictionary[Vector2i, CliffPiece] = {}
+
 var placed: Dictionary[Vector2i, Node2D] = {}
 var builtCell: Dictionary[Vector2i, ItemData] = {}
 
@@ -21,41 +22,49 @@ func _ready() -> void:
 func generate(genSeed: int) -> void:
 	clear()
 	
-	grid.clear()
-	
 	var rng := RandomNumberGenerator.new()
 	rng.seed = genSeed
 	
+	var bottom := bottomRow
+	var below: CliffPiece = null
 	
-	for y in height:
-		for x in 2: #incase decide to do more spread out
-			var slot := Vector2i(x ,-y)
-			var piece := choose_piece(slot, rng)
-			if piece == null or piece.pattern == null:
-				continue
-			if x > 0:
-				# for the filler solid color tiles, might remove later
-				piece = centerTile
-				grid[slot] = piece
-				set_pattern(slot * pieceSize + piece.offset, piece.pattern)
-				
-			else:
-				grid[slot] = piece
-				set_pattern(slot * pieceSize + piece.offset, piece.pattern)
+	while bottomRow - bottom < cliffHeight:
+		var piece := choose_piece(below, rng)
+		if piece == null or piece.pattern == null:
+			break
+		
+		var size := piece.pattern.get_size()
+		var topLeft := Vector2i(piece.offset.x, bottom - size.y)
+		
+		set_pattern(topLeft, piece.pattern)
+		fill_right(piece, topLeft)
+		
+		bottom -= size.y
+		below = piece #goes bottom to top so juse use last built piece. Change if switching to nonlinear
 
-func choose_piece(slot: Vector2i, rng: RandomNumberGenerator) -> CliffPiece:
+func fill_right(piece: CliffPiece, topLeft: Vector2i) -> void:
+	var size := piece.pattern.get_size()
+	var rowEnd: Dictionary[int, int] = {}
+	
+	for cell in piece.pattern.get_used_cells():
+		var end: int = rowEnd.get(cell.y, 0)
+		rowEnd[cell.y] = maxi(end, cell.x + 1)
+	
+	for y in size.y:
+		var start:int = rowEnd.get(y, size.x)
+		
+		for x in piece.fillRight:
+			set_cell(topLeft + Vector2i(start + x, y), fillSource, fillTile)
+	
+
+func choose_piece(below: CliffPiece, rng: RandomNumberGenerator) -> CliffPiece:
 	# later add rules for deciding if the tiles above and to the left fit in.
-	var options : Array[CliffPiece] = []
-	var leftPiece: CliffPiece = grid.get(slot + Vector2i.LEFT)
-	var belowPiece: CliffPiece = grid.get(slot + Vector2i.DOWN)
 	
-	for p in pieces:
-		
-		
-		options.append(p)
-		
+	#var leftPiece: CliffPiece = grid.get(slot + Vector2i.LEFT)
+	#var belowPiece: CliffPiece = grid.get(slot + Vector2i.DOWN)
 	
-	return pick_weighted(options, rng)
+	
+	return pick_weighted(pieces, rng)
 
 
 func pick_weighted(options: Array[CliffPiece], rng: RandomNumberGenerator) -> CliffPiece:
