@@ -250,20 +250,25 @@ func range_check() -> bool:
 
 
 func place() -> void:
+	var thing = null
 	
 	if vessel == null:
 		var terrain := buildLayer as TerrainGenerator
 		if item.placesTiles:
 			terrain.add_tile(mouseCell, item)
 		else:
-			terrain.place_object(item, topLeft)
+			thing = terrain.place_object(item, topLeft)
 		#for now only things that we place can be broken, for sure want to change
 		#in future but this is simpler for now.
 		
 	elif item.placesTiles:
 		vessel.add_tile(mouseCell, item)
 	else:
-		vessel.place_object(item, topLeft)
+		thing = vessel.place_object(item, topLeft)
+	
+	
+	if thing != null and thing.has_method("set_facing"): #use for other directional when needed
+		thing.set_facing(-(player as Player).facing)
 	
 	Inventory.remove_item(item, 1)
 	SaveManager.request_save()

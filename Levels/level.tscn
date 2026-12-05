@@ -56,7 +56,7 @@ items = Dictionary[ExtResource("19_fw3l5"), float]({
 ExtResource("20_twn60"): 1.0,
 ExtResource("21_r2ueb"): 0.75,
 ExtResource("21_nflnv"): 2.0,
-ExtResource("22_o8jhj"): 0.5,
+ExtResource("22_o8jhj"): 1.0,
 ExtResource("23_nflnv"): 0.1,
 ExtResource("24_3kmy4"): 0.1
 })
@@ -73,10 +73,10 @@ texture = ExtResource("1_dvejp")
 
 [node name="ColorRect" type="ColorRect" parent="Atmosphere/Parallax2D" unique_id=100601286]
 z_index = -10
-offset_left = -625.77515
-offset_top = -464.0
-offset_right = 665.77515
-offset_bottom = 55.0
+offset_left = -655.0
+offset_top = -470.0
+offset_right = 636.5503
+offset_bottom = 49.0
 color = Color(0.13333334, 0.6156863, 0.9490196, 1)
 
 [node name="ColorRect2" type="ColorRect" parent="Atmosphere/Parallax2D" unique_id=2112536048]

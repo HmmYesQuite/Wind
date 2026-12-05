@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ddfgawr68idxq"]
+
+[ext_resource type="Script" uid="uid://dtsd36x8qwx78" path="res://Items/Placeable/Propeller/propeller.gd" id="1_13aie"]
+[ext_resource type="Script" uid="uid://xo00r8vmyh4o" path="res://Systems/Interaction/interactable.gd" id="1_blprs"]
+
+[node name="Propeller" type="Node2D" unique_id=453869123]
+script = ExtResource("1_13aie")
+
+[node name="Pivot" type="Node2D" parent="." unique_id=1537334013]
+position = Vector2(8, 8)
+
+[node name="Base" type="Sprite2D" parent="Pivot" unique_id=1288858106]
+texture_filter = 1
+
+[node name="Blade" type="Sprite2D" parent="Pivot" unique_id=1858243059]
+position = Vector2(-10, 0)
+
+[node name="Interactable" type="Node2D" parent="." unique_id=2078604550]
+script = ExtResource("1_blprs")
+metadata/_custom_type_script = "uid://xo00r8vmyh4o"

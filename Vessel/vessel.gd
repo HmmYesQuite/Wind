@@ -101,7 +101,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	vel.y -= vel.y * Wind.airDrag * dt
 	
 	var wind: Vector2 = Wind.get_wind_at(state.transform.origin)
-	vel.x += (wind.x -vel.x) * windDrag *dt
+	vel.x += (wind.x + get_thrust() -vel.x) * windDrag * dt
 	
 	state.linear_velocity = vel
 	var tilt := state.transform.get_rotation()
@@ -214,6 +214,18 @@ func item_at(cell: Vector2i) -> ItemData:
 	if builtCell.has(cell):
 		return builtCell[cell]
 	return null
+
+
+func get_thrust() -> float:
+	var total := 0.0
+	for propeller: Propeller in get_tree().get_nodes_in_group("propellers"):
+		
+		if propeller.vessel == self:
+			total += propeller.get_push()
+	
+	return total / mass
+
+
 
 func save_key() -> String:
 	return String(name)

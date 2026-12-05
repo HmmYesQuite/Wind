@@ -130,13 +130,16 @@ func give_starting_items() -> void:
 	
 	#test stuff
 	if devItems:
-		Inventory.add_item(preload("res://Items/Placeable/Workbench/Workbench.tres"))
 		Hotbar.add_item(preload("res://Items/Placeable/Blueprint Table/BlueprintTable.tres"))
-		Inventory.add_item(preload("res://Items/Tools/StoneAxe.tres"))
+		Hotbar.add_item(preload("res://Items/Placeable/Propeller/Propeller.tres"))
 		Hotbar.add_item(preload("res://Items/Placeable/Hotair Burner/HotairBurner.tres"))
 		Inventory.add_item(preload("res://Items/Tools/Knifes/StoneKnife.tres"))
 		Hotbar.add_item(preload("res://Items/Placeable/Storage Chest/StorageChest.tres"))
-		for i in 2:
+		
+		Inventory.add_item(preload("res://Items/Placeable/Workbench/Workbench.tres"))
+
+		Inventory.add_item(preload("res://Items/Tools/StoneAxe.tres"))
+		for i in 4:
 			Inventory.add_item(preload("res://Items/Placeable/Lantern/Lantern.tres"))
 		
 		for i in 8:

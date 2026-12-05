@@ -1,4 +1,5 @@
 extends DynamicProp
+class_name Player
 
 @export var flySpeed: float =120.0
 var flying: bool = false
