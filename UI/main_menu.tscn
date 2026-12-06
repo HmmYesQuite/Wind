@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://s8wd6b1xpjoh"]
+
+[ext_resource type="Script" uid="uid://c724bwtuqd1pw" path="res://UI/main_menu.gd" id="1_p8ccj"]
+
+[node name="MainMenu" type="Control" unique_id=32660748]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_p8ccj")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1913034494]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.18359044, 0.18359044, 0.18359044, 1)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=980020909]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Buttons" type="VBoxContainer" parent="Center" unique_id=1664015092]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Center/Buttons" unique_id=1130650122]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Wind"
+horizontal_alignment = 1
+
+[node name="Continue" type="Button" parent="Center/Buttons" unique_id=1551718323]
+layout_mode = 2
+text = "Continue"
+
+[node name="NewGameRow" type="HBoxContainer" parent="Center/Buttons" unique_id=1513129689]
+layout_mode = 2
+
+[node name="NewGame" type="Button" parent="Center/Buttons/NewGameRow" unique_id=1877376887]
+layout_mode = 2
+text = "New Game"
+
+[node name="DevItems" type="CheckBox" parent="Center/Buttons/NewGameRow" unique_id=2058679397]
+layout_mode = 2
+
+[node name="Quit" type="Button" parent="Center/Buttons" unique_id=1486589420]
+layout_mode = 2
+text = "Quit"

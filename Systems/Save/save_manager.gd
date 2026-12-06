@@ -129,9 +129,10 @@ func spawn(node: Node, parent: Node) -> void:
 func new_game() -> void:
 	DirAccess.remove_absolute(SAVE_PATH)
 	Inventory.reset()
+	Progress.reset()
 	GameInput.blocked = false
 	get_tree().paused = false
-	get_tree().reload_current_scene()
+	get_tree().change_scene_to_file(LEVEL_PATH)
 
 
 func request_save() -> void:

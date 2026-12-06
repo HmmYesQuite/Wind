@@ -7,6 +7,8 @@ extends CanvasLayer
 @onready var newGameButton: Button = $Root/Center/Buttons/NewGameRow/NewGame
 @onready var saveButton: Button = $Root/Center/Buttons/Save
 @onready var devItemsSwitch: CheckBox = $Root/Center/Buttons/NewGameRow/DevItems
+@onready var menuButton: Button = $Root/Center/Buttons/MainMenu
+
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -21,7 +23,14 @@ func _ready() -> void:
 		quitButton.visible = false
 	devItemsSwitch.button_pressed = Inventory.devItems
 	devItemsSwitch.toggled.connect(set_dev_items)
+	menuButton.pressed.connect(to_main_menu)
+
+func to_main_menu() -> void:
+	SaveManager.save_game()
 	
+	get_tree().paused = false
+	get_tree().change_scene_to_file(SaveManager.MENU_PATH)
+
 
 func set_dev_items(on: bool) -> void:
 	Inventory.devItems = on

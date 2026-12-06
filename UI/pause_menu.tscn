@@ -1,16 +1,15 @@
-[gd_scene load_steps=3 format=3 uid="uid://3nbrule747dv"]
+[gd_scene format=3 uid="uid://3nbrule747dv"]
 
 [ext_resource type="Script" uid="uid://1hc5as2k7jhd" path="res://UI/pause_menu.gd" id="1_ltd3m"]
 
 [sub_resource type="Theme" id="Theme_jfm1e"]
 default_font_size = 4
 
-[node name="PauseMenu" type="CanvasLayer"]
+[node name="PauseMenu" type="CanvasLayer" unique_id=941145500]
 layer = 10
-visible = false
 script = ExtResource("1_ltd3m")
 
-[node name="Root" type="Control" parent="."]
+[node name="Root" type="Control" parent="." unique_id=101635412]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,7 +18,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_jfm1e")
 
-[node name="Dim" type="ColorRect" parent="Root"]
+[node name="Dim" type="ColorRect" parent="Root" unique_id=147359257]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,7 +27,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.5)
 
-[node name="Center" type="CenterContainer" parent="Root"]
+[node name="Center" type="CenterContainer" parent="Root" unique_id=529360362]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -36,37 +35,41 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Buttons" type="VBoxContainer" parent="Root/Center"]
+[node name="Buttons" type="VBoxContainer" parent="Root/Center" unique_id=1890436256]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="Root/Center/Buttons"]
+[node name="Title" type="Label" parent="Root/Center/Buttons" unique_id=343472238]
 layout_mode = 2
 theme_override_font_sizes/font_size = 8
 text = "Paused"
 
-[node name="Resume" type="Button" parent="Root/Center/Buttons"]
+[node name="Resume" type="Button" parent="Root/Center/Buttons" unique_id=1910760602]
 layout_mode = 2
 text = "Resume"
 
-[node name="Save" type="Button" parent="Root/Center/Buttons"]
+[node name="Save" type="Button" parent="Root/Center/Buttons" unique_id=1597196469]
 layout_mode = 2
 text = "Save"
 
-[node name="Restart" type="Button" parent="Root/Center/Buttons"]
+[node name="Restart" type="Button" parent="Root/Center/Buttons" unique_id=1249305339]
 layout_mode = 2
 text = "Restart"
 
-[node name="NewGameRow" type="HBoxContainer" parent="Root/Center/Buttons"]
+[node name="NewGameRow" type="HBoxContainer" parent="Root/Center/Buttons" unique_id=678200954]
 layout_mode = 2
 
-[node name="NewGame" type="Button" parent="Root/Center/Buttons/NewGameRow"]
+[node name="NewGame" type="Button" parent="Root/Center/Buttons/NewGameRow" unique_id=1594257975]
 layout_mode = 2
 text = "New Game"
 
-[node name="DevItems" type="CheckBox" parent="Root/Center/Buttons/NewGameRow"]
+[node name="DevItems" type="CheckBox" parent="Root/Center/Buttons/NewGameRow" unique_id=325019900]
 layout_mode = 2
 text = "Dev items"
 
-[node name="Quit" type="Button" parent="Root/Center/Buttons"]
+[node name="MainMenu" type="Button" parent="Root/Center/Buttons" unique_id=1433555879]
+layout_mode = 2
+text = "Main Menu"
+
+[node name="Quit" type="Button" parent="Root/Center/Buttons" unique_id=1820530992]
 layout_mode = 2
 text = "Quit"

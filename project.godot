@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Wind"
-run/main_scene="uid://uph8qc5lhmyu"
+run/main_scene="uid://s8wd6b1xpjoh"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://Assets/icon.svg"
 
@@ -27,6 +27,7 @@ Hotbar="*res://Systems/Inventory/hotbar.gd"
 Inventory="*res://Systems/Inventory/inventory.gd"
 GameInput="*res://Systems/Input/game_input.gd"
 SaveManager="*res://Systems/Save/save_manager.gd"
+Progress="*uid://ctsnf0q1q7cua"
 
 [display]
 

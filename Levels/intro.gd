@@ -44,6 +44,7 @@ func play() -> void:
 	
 	
 	#normal gameplay
+	Inventory.give_starting_items()
 	hand.visible = true
 	hotbarUi.reveal()
 	camera.follow()

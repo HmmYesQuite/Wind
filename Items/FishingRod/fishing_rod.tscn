@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://cgjdqvqqom0cu"]
+[gd_scene format=3 uid="uid://cgjdqvqqom0cu"]
 
 [ext_resource type="Script" uid="uid://b7xhxrxvbl2re" path="res://Items/FishingRod/fishing_rod.gd" id="1_1n8et"]
 [ext_resource type="Texture2D" uid="uid://b7rk2pcpf5hoo" path="res://Assets/Tile Sets/ItemSpriteSheet.png" id="2_nfrxm"]
 [ext_resource type="Script" uid="uid://j6ki8sq4o0xr" path="res://Systems/Visuals/pixel_line.gd" id="2_np1d5"]
+[ext_resource type="Texture2D" uid="uid://di84wunvl63qe" path="res://Assets/Ui assets/Fishing TipsUI.png" id="4_x02dc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nfrxm"]
 atlas = ExtResource("2_nfrxm")
@@ -12,26 +13,32 @@ region = Rect2(0, 16, 16, 16)
 atlas = ExtResource("2_nfrxm")
 region = Rect2(0, 32, 16, 16)
 
-[node name="FishingRod" type="Node2D"]
+[node name="FishingRod" type="Node2D" unique_id=131860455]
 script = ExtResource("1_1n8et")
 
-[node name="Tip" type="Marker2D" parent="."]
+[node name="Tip" type="Marker2D" parent="." unique_id=665957341]
 position = Vector2(6, -7)
 
-[node name="Line" type="Node2D" parent="."]
+[node name="Line" type="Node2D" parent="." unique_id=1843828960]
 top_level = true
 script = ExtResource("2_np1d5")
 color = Color(0.69803923, 0.627451, 0.5411765, 1)
 pixelSize = 1.0
 pixelated = false
 
-[node name="Hook" type="Sprite2D" parent="."]
+[node name="Hook" type="Sprite2D" parent="." unique_id=1839548333]
 top_level = true
 texture_filter = 1
 scale = Vector2(0.5, 0.5)
 texture = SubResource("AtlasTexture_nfrxm")
 offset = Vector2(0, 8)
 
-[node name="Rodx" type="Sprite2D" parent="."]
+[node name="Rodx" type="Sprite2D" parent="." unique_id=93450703]
 position = Vector2(7, -7)
 texture = SubResource("AtlasTexture_np1d5")
+
+[node name="TipHint" type="Sprite2D" parent="." unique_id=862527376]
+top_level = true
+z_index = 20
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_x02dc")

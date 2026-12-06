@@ -31,6 +31,7 @@ enum State { READY, CAST }
 
 @export var revealSpeed: float = 3.0
 
+
 var facing := 1.0
 
 var state: State = State.READY
@@ -56,11 +57,17 @@ var prevLinePos: PackedVector2Array
 @export var lineIterations: int = 20
 @export var reelAccel: float = 200.0
 
+@onready var tipHint: Sprite2D = $TipHint
+@export var hintOffset := Vector2(0, -12)
+@export var hintFadeSpeed := 3.0
+var showingHint := false
+
 
 func _ready() -> void:
 	process_physics_priority = 2
 	line.visible = false
 	hook.visible = false
+	tipHint.modulate.a = 0.0
 
 
 func _physics_process(delta: float) -> void:
@@ -116,6 +123,8 @@ func _physics_process(delta: float) -> void:
 	
 	simulate(delta, mouse)
 	
+	tipHint.global_position = hookPos + hintOffset
+	
 	if hooked == null:
 		try_snag()
 	else:
@@ -144,6 +153,9 @@ func cast() -> void:
 	oldLinePos.fill(tip.global_position)
 	reelVel = 0.0
 	lineOut = 0
+	showingHint = not Progress.has_seen("fishing")
+	tipHint.global_position = hookPos + hintOffset
+	tipHint.reset_physics_interpolation()
 	
 	follow_hook_with_camera()
 	
@@ -174,6 +186,10 @@ func simulate(delta: float, mouse: Vector2) -> void:
 	hook.global_position = hookPos
 
 func end_cast() -> void:
+	
+	if showingHint:
+		Progress.mark_seen("fishing")
+		showingHint = false
 	
 	# Need to change when proper inventory is added, also need to account for stuff like chests and crates
 	if hooked != null:
@@ -258,6 +274,10 @@ func try_snag() -> void:
 			return
 
 func _process(delta: float) -> void:
+	
+	var alpha := 1.0 if showingHint else 0.0
+	tipHint.modulate.a = move_toward(tipHint.modulate.a, alpha, hintFadeSpeed * delta)
+	
 	if state != State.CAST:
 		return
 	var t := Engine.get_physics_interpolation_fraction()

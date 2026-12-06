@@ -158,7 +158,7 @@ func reset() -> void:
 	foundUniques.clear()
 	workbenchUnlocked = false
 	Hotbar.select(0)
-	give_starting_items()
+	
 
 func can_add(item: ItemData) -> bool:
 	
