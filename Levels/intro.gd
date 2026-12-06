@@ -9,6 +9,8 @@ extends Node
 @export var lookDelay := 1.5
 @export var chapterTitle := "Introduction"
 
+@export var hotbarUi: CanvasLayer
+
 func play() -> void:
 	if card.shownChapter >= 1:
 		return
@@ -17,17 +19,23 @@ func play() -> void:
 	var hand: Node2D = player.visual.get_node("Hand") # just incase the player is holding something when the animation starts
 	
 	#player asleep
+	hand.visible = false
+	hotbarUi.cutsceneHidden = true
 	GameInput.blocked = true
+	player.cutscene = true
+	sprite.play("sleep")
 	camera.targetZoom = sleepZoom
 	await get_tree().create_timer(sleepTime, false).timeout
 	
 	#wake up
-	await get_tree().create_timer(1.0, false).timeout #Change when animations set up
+	sprite.play("wake")
+	await sprite.finished
 	camera.targetZoom = Vector2.ONE
 	
 	#normal controls
+	player.cutscene = false
 	GameInput.blocked = false
-	hand.visible = true
+	
 	
 	#pan to title card
 	await get_tree().create_timer(lookDelay, false).timeout
@@ -36,5 +44,7 @@ func play() -> void:
 	
 	
 	#normal gameplay
+	hand.visible = true
+	hotbarUi.reveal()
 	camera.follow()
 	

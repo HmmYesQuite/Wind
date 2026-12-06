@@ -14,6 +14,7 @@ class_name ChapterCard
 func _ready() -> void:
 	add_to_group("persist")
 	root.modulate.a = 0.0
+	visible = true
 
 func get_center() -> Vector2:
 	return root.get_global_rect().get_center()
@@ -25,7 +26,7 @@ func show_chapter(number: int, title: String) -> void:
 	shownChapter = number
 	SaveManager.request_save()
 	
-	chapterLabel.text = "Chapter %d" % number
+	chapterLabel.text = "CHAPTER %d" % number
 	titleLabel.text = title
 	
 	var tween := create_tween()

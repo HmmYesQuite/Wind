@@ -3,12 +3,17 @@ extends Node
 const SAVE_PATH := "user://save.dat"
 const VERSION := 3 #just in case someone had an old save file and they need to be updated.
 const SAVE_FLAGS := PROPERTY_USAGE_SCRIPT_VARIABLE | PROPERTY_USAGE_STORAGE
+const LEVEL_PATH := "res://Levels/level.tscn"
+const MENU_PATH := "res://UI/main_menu.tscn"
 
 var saveQueued := false
 
 
 func save_game() -> void:
 	var level := get_tree().current_scene
+	
+	if level == null or level.scene_file_path != LEVEL_PATH:
+		return
 	
 	var fixed := {}
 	
@@ -72,6 +77,10 @@ func load_game() -> void:
 		if fixed.has(key):
 			apply(node, fixed[key])
 
+
+func has_save() -> bool:
+	return FileAccess.file_exists(SAVE_PATH)
+
 func collect(node: Object) -> Dictionary:
 	var data := {}
 	
@@ -120,6 +129,7 @@ func spawn(node: Node, parent: Node) -> void:
 func new_game() -> void:
 	DirAccess.remove_absolute(SAVE_PATH)
 	Inventory.reset()
+	GameInput.blocked = false
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 

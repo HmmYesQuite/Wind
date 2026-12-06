@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://njk81bdi21yu" path="res://UI/chapter_card.gd" id="1_hwwlw"]
 
 [node name="ChapterCard" type="Node2D" unique_id=663370339]
+visible = false
 visibility_layer = 16
 script = ExtResource("1_hwwlw")
 

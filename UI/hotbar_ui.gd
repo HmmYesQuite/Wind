@@ -12,6 +12,7 @@ const SLOT_SCENE := preload("res://UI/item_slot.tscn")
 @export var inventoryUi: CanvasLayer
 
 var idleTime: float
+var cutsceneHidden := false
 
 func _ready() -> void:
 	
@@ -40,7 +41,7 @@ func rebuild() -> void:
 
 
 func _process(delta: float) -> void:
-	visible = not GameInput.blocked or inventoryUi.visible
+	visible = not cutsceneHidden and (not GameInput.blocked or inventoryUi.visible)
 	idleTime += delta
 	if GameInput.blocked:
 		wake()
@@ -50,3 +51,8 @@ func _process(delta: float) -> void:
 
 func wake() -> void:
 	idleTime = 0
+
+func reveal() -> void:
+	cutsceneHidden = false
+	bar.modulate.a = 0.0
+	wake()

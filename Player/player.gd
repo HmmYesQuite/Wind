@@ -15,9 +15,15 @@ const JUMP_STRENGTH = 96.0
 @export var turnSpeed: float = 8.0
 var facing := 1.0
 
+var cutscene := false
+
 
 
 func move_prop(delta: float) -> void:
+	
+	if cutscene:
+		velocity.x = move_toward(velocity.x, 0, friction * delta)
+		return
 	
 	if GameInput.is_action_just_pressed("debug_fly"):
 		flying = not flying

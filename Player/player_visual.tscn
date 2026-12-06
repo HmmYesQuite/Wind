@@ -1,29 +1,38 @@
-[gd_scene load_steps=6 format=3 uid="uid://3nwhxsafyu0m"]
+[gd_scene format=3 uid="uid://3nwhxsafyu0m"]
 
 [ext_resource type="Script" uid="uid://btqyov6xbx2r5" path="res://Player/player_sprite.gd" id="1_8j7k5"]
 [ext_resource type="Script" uid="uid://dme5331i3xyv5" path="res://Systems/Interaction/interactor.gd" id="2_o4tqx"]
 [ext_resource type="Texture2D" uid="uid://bt6j1jpct4xqk" path="res://Assets/Player/player_walk.png" id="2_tr4dc"]
-[ext_resource type="Script" path="res://Player/hand.gd" id="3_8j7k5"]
+[ext_resource type="Script" uid="uid://pwg5ocgoikg1" path="res://Player/hand.gd" id="3_8j7k5"]
 [ext_resource type="Texture2D" uid="uid://ddtj63qsfv4ql" path="res://Assets/Player/player_idle.png" id="3_nms5x"]
+[ext_resource type="Texture2D" uid="uid://cq6guaxbu0idc" path="res://Assets/Player/player_sleep.png" id="4_droqc"]
+[ext_resource type="Texture2D" uid="uid://bbn4cw6ht0e3n" path="res://Assets/Player/player_wake.png" id="5_765yv"]
 
-[node name="PlayerVisual" type="Node2D"]
+[node name="PlayerVisual" type="Node2D" unique_id=1851692556]
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=22263009]
 texture = ExtResource("3_nms5x")
 offset = Vector2(0, 0.1)
 hframes = 2
 script = ExtResource("1_8j7k5")
 animations = Dictionary[String, Texture2D]({
 "idle": ExtResource("3_nms5x"),
+"sleep": ExtResource("4_droqc"),
+"wake": ExtResource("5_765yv"),
 "walk": ExtResource("2_tr4dc")
 })
 speeds = Dictionary[String, float]({
 "idle": 0.25
 })
+playOnce = Array[String](["wake"])
+frameWidths = Dictionary[String, int]({
+"sleep": 24,
+"wake": 24
+})
 
-[node name="Interactor" type="Node2D" parent="."]
+[node name="Interactor" type="Node2D" parent="." unique_id=1431354078]
 script = ExtResource("2_o4tqx")
 
-[node name="Hand" type="Node2D" parent="."]
+[node name="Hand" type="Node2D" parent="." unique_id=1814901395]
 position = Vector2(0, 2)
 script = ExtResource("3_8j7k5")

@@ -143,12 +143,13 @@ visible = false
 visible = false
 
 [node name="ChapterCard" parent="." unique_id=663370339 instance=ExtResource("32_deov6")]
+visible = false
 position = Vector2(-73, -60)
 scale = Vector2(4, 4)
 holdTime = 5.5
 
 [node name="Mountain" type="Node2D" parent="." unique_id=262829705]
-position = Vector2(96, 0)
+position = Vector2(128, 0)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Mountain" unique_id=855504624]
 tile_set = ExtResource("32_pf7nj")
@@ -157,7 +158,7 @@ pieces = Array[ExtResource("35_33l6c")]([ExtResource("35_t2rts"), ExtResource("3
 
 [node name="Props" type="Node2D" parent="Mountain/TileMapLayer" unique_id=1784093196]
 
-[node name="Intro" type="Node" parent="." unique_id=1507070829 node_paths=PackedStringArray("player", "camera", "card")]
+[node name="Intro" type="Node" parent="." unique_id=1507070829 node_paths=PackedStringArray("player", "camera", "card", "hotbarUi")]
 script = ExtResource("38_8usd7")
 player = NodePath("../StarterShip/Zone/PlayerBody")
 camera = NodePath("../Camera2D")
@@ -165,5 +166,6 @@ card = NodePath("../ChapterCard")
 sleepTime = 4.0
 sleepZoom = Vector2(1.5, 1.5)
 lookDelay = 4.0
+hotbarUi = NodePath("../HotbarUI")
 
 [editable path="StarterShip"]
