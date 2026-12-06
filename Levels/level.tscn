@@ -29,12 +29,15 @@
 [ext_resource type="Resource" uid="uid://2rrxkygd64qi" path="res://Items/Uniques/Pocket Watch.tres" id="23_nflnv"]
 [ext_resource type="Resource" uid="uid://b5ppq8nujfruu" path="res://Items/Uniques/Unique Coin.tres" id="24_3kmy4"]
 [ext_resource type="Script" uid="uid://cdsdqso1ljom5" path="res://Levels/day_night.gd" id="30_3fdi5"]
+[ext_resource type="PackedScene" uid="uid://cj8ibrv4ncvdf" path="res://UI/chapter_card.tscn" id="32_deov6"]
 [ext_resource type="TileSet" uid="uid://cfjw2fd8k4mdc" path="res://Assets/wind_tileset.tres" id="32_pf7nj"]
 [ext_resource type="PackedScene" uid="uid://desps6wn5jvmq" path="res://UI/blueprint_ui.tscn" id="32_vawf4"]
 [ext_resource type="PackedScene" uid="uid://cji67hnohg1f1" path="res://UI/hotair_burner_ui.tscn" id="33_pf7nj"]
 [ext_resource type="Script" uid="uid://b6a3pxx22yl47" path="res://Levels/terrain_generator.gd" id="34_tse5p"]
 [ext_resource type="Script" uid="uid://vyct0mktwlxs" path="res://Terrain/Cliff/cliff_piece.gd" id="35_33l6c"]
 [ext_resource type="Resource" uid="uid://bo1hvi3kbjmf8" path="res://Terrain/Cliff/CliffPieces/CliffSide1.tres" id="35_t2rts"]
+[ext_resource type="Resource" uid="uid://dqapbpmhspabc" path="res://Terrain/Cliff/CliffPieces/CliffSide2.tres" id="36_4j6tw"]
+[ext_resource type="Script" uid="uid://cjin3suel1npj" path="res://Levels/intro.gd" id="38_8usd7"]
 
 [sub_resource type="Gradient" id="Gradient_3fdi5"]
 offsets = PackedFloat32Array(0, 0.16346154, 0.50961536, 0.6682692, 0.8798077, 0.9423077, 1)
@@ -139,14 +142,28 @@ visible = false
 [node name="BlueprintUi" parent="." unique_id=1707691064 instance=ExtResource("32_vawf4")]
 visible = false
 
+[node name="ChapterCard" parent="." unique_id=663370339 instance=ExtResource("32_deov6")]
+position = Vector2(-73, -60)
+scale = Vector2(4, 4)
+holdTime = 5.5
+
 [node name="Mountain" type="Node2D" parent="." unique_id=262829705]
-position = Vector2(32, 0)
+position = Vector2(96, 0)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Mountain" unique_id=855504624]
 tile_set = ExtResource("32_pf7nj")
 script = ExtResource("34_tse5p")
-pieces = Array[ExtResource("35_33l6c")]([ExtResource("35_t2rts")])
+pieces = Array[ExtResource("35_33l6c")]([ExtResource("35_t2rts"), ExtResource("36_4j6tw")])
 
 [node name="Props" type="Node2D" parent="Mountain/TileMapLayer" unique_id=1784093196]
+
+[node name="Intro" type="Node" parent="." unique_id=1507070829 node_paths=PackedStringArray("player", "camera", "card")]
+script = ExtResource("38_8usd7")
+player = NodePath("../StarterShip/Zone/PlayerBody")
+camera = NodePath("../Camera2D")
+card = NodePath("../ChapterCard")
+sleepTime = 4.0
+sleepZoom = Vector2(1.5, 1.5)
+lookDelay = 4.0
 
 [editable path="StarterShip"]

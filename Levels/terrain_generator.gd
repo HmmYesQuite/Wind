@@ -24,6 +24,8 @@ func generate(genSeed: int) -> void:
 	
 	var rng := RandomNumberGenerator.new()
 	rng.seed = genSeed
+	var objectRng := RandomNumberGenerator.new() #separate so markers dont mess with the layout
+	objectRng.seed = genSeed + 1 
 	
 	var bottom := bottomRow
 	var below: CliffPiece = null
@@ -38,9 +40,18 @@ func generate(genSeed: int) -> void:
 		
 		set_pattern(topLeft, piece.pattern)
 		fill_right(piece, topLeft)
+		spawn_objects(piece,topLeft, objectRng)
 		
 		bottom -= size.y
 		below = piece #goes bottom to top so juse use last built piece. Change if switching to nonlinear
+
+
+func spawn_objects(piece: CliffPiece, topLeft: Vector2i, rng: RandomNumberGenerator) -> void:
+	for object in piece.objects:
+		if rng.randf() > object["chance"]:
+			continue
+		
+		place_object(object["item"], topLeft + object["cell"])
 
 func fill_right(piece: CliffPiece, topLeft: Vector2i) -> void:
 	var size := piece.pattern.get_size()
@@ -149,6 +160,12 @@ func to_save() -> Dictionary:
 	return { "built": built, "objects": objects }
 	
 func load_save(data: Dictionary) -> void:
+	
+	for thing in $Props.get_children():
+		if thing.has_meta("item"):
+			thing.queue_free()
+	placed.clear()
+	
 	for b in data["built"]:
 		add_tile(b["cell"], load(b["item"]))
 	

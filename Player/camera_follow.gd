@@ -2,23 +2,38 @@ extends Camera2D
 class_name CameraFollow
 
 @export var target: Node2D
-@export var zoomSpeed: float = 5.0
+@export var zoomSpeed: float = 2.5
+@export var panSpeed := 0.25
+
+var holdPoint := Vector2.ZERO
+var holding := false
+var followSpeed := 5.0
+
 var targetZoom := Vector2.ONE
 var targetOffset := Vector2.ZERO
+
+func _ready() -> void:
+	followSpeed = position_smoothing_speed
 
 func _process(delta: float) -> void:
 	var t := 1.0 - exp(-zoomSpeed * delta)
 	zoom = zoom.lerp(targetZoom, t)
 	offset = offset.lerp(targetOffset, t)
+	
+	if not holding:
+		position_smoothing_speed = move_toward(position_smoothing_speed, followSpeed, delta)
 
 func _physics_process(delta: float) -> void:
-	global_position = target.global_position
-#func _unhandled_input(event: InputEvent) -> void:
-	#if event is InputEventMouseButton and event.pressed:
-	#	if event.button_index == MOUSE_BUTTON_WHEEL_UP:
-	#		zoom *= zoomStep
-	#	elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-	#		zoom /= zoomStep
-	#	elif event.button_index == MOUSE_BUTTON_MIDDLE:
-	#		zoom = Vector2.ONE
-	#	zoom =zoom.clamp(Vector2(minZoom, minZoom), Vector2(maxZoom, maxZoom))
+	
+	if holding:
+		global_position = holdPoint
+	else:
+		global_position = target.global_position
+
+func hold_at(point: Vector2) -> void:
+	holdPoint = point
+	holding = true
+	position_smoothing_speed = panSpeed
+
+func follow() -> void:
+	holding = false

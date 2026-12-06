@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cj8ibrv4ncvdf"]
+
+[ext_resource type="Script" uid="uid://njk81bdi21yu" path="res://UI/chapter_card.gd" id="1_hwwlw"]
+
+[node name="ChapterCard" type="Node2D" unique_id=663370339]
+visibility_layer = 16
+script = ExtResource("1_hwwlw")
+
+[node name="Root" type="Control" parent="." unique_id=141317305]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Center" type="CenterContainer" parent="Root" unique_id=1799952879]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Box" type="VBoxContainer" parent="Root/Center" unique_id=1172703643]
+texture_filter = 1
+layout_mode = 2
+
+[node name="Chapter" type="Label" parent="Root/Center/Box" unique_id=1311036458]
+texture_filter = 1
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "CHAPTER 1"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="Root/Center/Box" unique_id=1759866908]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -4)
+theme_override_font_sizes/font_size = 4
+text = "Introduction"
+horizontal_alignment = 1

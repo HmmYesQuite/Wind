@@ -22,8 +22,23 @@ func bake() -> void:
 		var piece: CliffPiece = load(fileName) if ResourceLoader.exists(fileName) else CliffPiece.new()
 		#check for if allready is baked 
 		
+		var rect := layer.get_used_rect()
 		piece.pattern = layer.get_pattern(cells)
-		piece.offset = layer.get_used_rect().position
+		piece.offset = rect.position
+		
+		var objects: Array[Dictionary] = []
+		for marker in layer.get_children():
+			var object := marker as PieceObject
+			
+			if object == null or object.item == null:
+				continue
+			objects.append({
+				"item": object.item,
+				"cell": layer.local_to_map(object.position) - rect.position,
+				"chance": object.chance
+			})
+		piece.objects = objects
+		
 		ResourceSaver.save(piece, fileName)
 		
 		
