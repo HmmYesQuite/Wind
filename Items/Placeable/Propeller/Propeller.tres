@@ -8,11 +8,11 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vugub"]
 atlas = ExtResource("2_2d66a")
-region = Rect2(16, 32, 16, 16)
+region = Rect2(96, 32, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_66bgk"]
 atlas = ExtResource("5_41d20")
-region = Rect2(0, 0, 16, 16)
+region = Rect2(48, 16, 16, 16)
 
 [resource]
 script = ExtResource("4_dtvne")
@@ -22,4 +22,5 @@ worldSpaceTexture = SubResource("AtlasTexture_66bgk")
 heldScene = ExtResource("1_jilkl")
 weight = 4.0
 placeScene = ExtResource("3_172ue")
+directional = true
 metadata/_custom_type_script = "uid://bx4s8uqq5gh5e"

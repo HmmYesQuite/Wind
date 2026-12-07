@@ -15,3 +15,4 @@ class_name ItemData
 @export var tileCoords: Vector2i
 @export var breaksTiles: bool = false
 @export var burnTime: float = 0
+@export var directional: bool = false

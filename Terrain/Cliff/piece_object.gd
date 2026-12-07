@@ -22,4 +22,9 @@ func _draw() -> void:
 		return
 	var tint := Color(1,1,1, 0.25 + chance * 0.5) # transparent when it probably wont spawn
 	
+	if settings.get("facing", 1.0) < 0.0:
+		var width := item.worldSpaceTexture.get_width()
+		draw_set_transform(Vector2(width, 0), 0.0, Vector2(-1, 1))
+		
+	
 	draw_texture(item.worldSpaceTexture, Vector2.ZERO, tint)

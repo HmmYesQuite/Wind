@@ -17,7 +17,10 @@ func _ready() -> void:
 	
 	add_to_group("terrain")
 	add_to_group("persist")
+	
+	var start := Time.get_ticks_msec()
 	generate(1)
+	print("terrain ", Time.get_ticks_msec() - start)
 
 func generate(genSeed: int) -> void:
 	clear()

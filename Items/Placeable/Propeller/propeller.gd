@@ -15,7 +15,7 @@ class_name Propeller
 
 var vessel: Vessel
 var spin := 0.0 # 0 = stop 1 = full
-
+var spinFrame := 0.0
 
 func _ready() -> void:
 	add_to_group("propellers")
@@ -28,7 +28,9 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	spin = move_toward(spin, 1.0 if on else 0.0, spinUp * delta)
-	blade.rotation += spin * maxSpin * delta #once have better textures use an animation
+	
+	spinFrame += spin * maxSpin * delta
+	blade.frame = int(spinFrame) % blade.hframes
 
 func _on_interacted(_interactor: Node) -> void:
 	on = not on #toggle

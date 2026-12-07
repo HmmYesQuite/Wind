@@ -37,3 +37,9 @@ func hold_at(point: Vector2) -> void:
 
 func follow() -> void:
 	holding = false
+
+
+func snap() -> void:
+	global_position = target.global_position
+	reset_smoothing()
+	reset_physics_interpolation()

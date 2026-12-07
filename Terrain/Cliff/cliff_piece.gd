@@ -8,5 +8,5 @@ class_name CliffPiece
 @export var pickWeight: float = 1.0
 @export var offset: Vector2i = Vector2i.ZERO
 @export var centerTile: bool = false
-@export var fillRight: int = 32
+@export var fillRight: int = 16
 @export var objects: Array[Dictionary] = []

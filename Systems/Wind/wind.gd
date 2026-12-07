@@ -52,4 +52,5 @@ func get_wind_at(pos: Vector2) -> Vector2:
 
 func get_air_density_at(pos: Vector2) -> float:
 	var wave := sin(time * wavesSpeed + pos.x * wavesLength) * wavesHeight
-	return maxf(0.0, 1.0 + (pos.y - neutralHeight - wave) / weightEffect)
+	var height := neutralHeight + wave - pos.y
+	return weightEffect / (weightEffect + maxf(height, -weightEffect * 0.5))

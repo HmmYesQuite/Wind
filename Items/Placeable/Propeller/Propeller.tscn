@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dtsd36x8qwx78" path="res://Items/Placeable/Propeller/propeller.gd" id="1_13aie"]
 [ext_resource type="Script" uid="uid://xo00r8vmyh4o" path="res://Systems/Interaction/interactable.gd" id="1_blprs"]
+[ext_resource type="Texture2D" uid="uid://con30cdb75rct" path="res://Assets/Object Assets/PropellerBase.png" id="2_qpafr"]
+[ext_resource type="Texture2D" uid="uid://cnl2wj1jv5jo" path="res://Assets/Object Assets/BladeSpin.png" id="3_qpafr"]
 
 [node name="Propeller" type="Node2D" unique_id=453869123]
 script = ExtResource("1_13aie")
@@ -11,10 +13,15 @@ position = Vector2(8, 8)
 
 [node name="Base" type="Sprite2D" parent="Pivot" unique_id=1288858106]
 texture_filter = 1
+texture = ExtResource("2_qpafr")
 
 [node name="Blade" type="Sprite2D" parent="Pivot" unique_id=1858243059]
-position = Vector2(-10, 0)
+texture_filter = 1
+texture = ExtResource("3_qpafr")
+offset = Vector2(-6, 2)
+hframes = 16
 
 [node name="Interactable" type="Node2D" parent="." unique_id=2078604550]
+position = Vector2(8, 12)
 script = ExtResource("1_blprs")
 metadata/_custom_type_script = "uid://xo00r8vmyh4o"

@@ -79,6 +79,8 @@ func _physics_process(delta: float) -> void:
 		@warning_ignore("integer_division")
 		topLeft = Vector2i(mouseCell.x - (size.x / 2), mouseCell.y - size.y + 1)
 		ghost.position = Vector2(topLeft * tileSize)
+		
+		ghost.flip_h = item.directional and get_place_facing() < 0.0
 	
 		canPlace = can_place()
 		if canPlace:
@@ -119,12 +121,14 @@ func _physics_process(delta: float) -> void:
 				
 				var object = builder.placed[mouseCell]
 				ghost.texture = object.get_meta("item").worldSpaceTexture
+				ghost.flip_h = "facing" in object and object.facing < 0.0
 				ghost.position = object.position + (ghost.texture.get_size() / 2)
 				ghost.visible = true
 				object.visible = false
 				breakingThing = object
 			else:
 				ghost.texture = builder.builtCell[mouseCell].worldSpaceTexture
+				ghost.flip_h = false
 				ghost.position = buildLayer.map_to_local(mouseCell)
 				ghost.visible = true
 				buildLayer.hide_cell(mouseCell)
@@ -252,6 +256,8 @@ func range_check() -> bool:
 func place() -> void:
 	var thing = null
 	
+	
+	
 	if vessel == null:
 		var terrain := buildLayer as TerrainGenerator
 		if item.placesTiles:
@@ -267,11 +273,15 @@ func place() -> void:
 		thing = vessel.place_object(item, topLeft)
 	
 	
-	if thing != null and thing.has_method("set_facing"): #use for other directional when needed
-		thing.set_facing(-(player as Player).facing)
+	if thing != null and thing.has_method("set_facing"):
+		thing.set_facing(get_place_facing())
 	
 	Inventory.remove_item(item, 1)
 	SaveManager.request_save()
+
+
+func get_place_facing() -> float:
+	return -(player as Player).facing
 
 
 func stop_breaking() -> void:

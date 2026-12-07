@@ -19,6 +19,21 @@ func _ready() -> void:
 	visible = false
 	closeButton.pressed.connect(close)
 
+
+func _input(event: InputEvent) -> void:
+	if not (event.is_action_pressed("pause") or event.is_action_pressed("inventory")):
+		return
+	
+	if placing != null:
+		stop_placing()
+	elif visible:
+		close()
+	else:
+		return
+	
+	get_viewport().set_input_as_handled()
+
+
 func open() -> void:
 	visible = true
 	GameInput.blocked = true

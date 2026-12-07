@@ -26,10 +26,12 @@ func _ready() -> void:
 	else:
 		continueButton.grab_focus()
 	
+	ResourceLoader.load_threaded_request(SaveManager.LEVEL_PATH)
 
 
 func continue_game() -> void:
-	get_tree().change_scene_to_file(SaveManager.LEVEL_PATH)
-
+	var level: PackedScene = ResourceLoader.load_threaded_get(SaveManager.LEVEL_PATH)
+	get_tree().change_scene_to_packed(level)
+	
 func set_dev_items(on: bool) -> void:
 	Inventory.devItems = on
