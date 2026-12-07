@@ -11,7 +11,7 @@ class_name  CloudField
 @export_range(0.0, 1.0) var tintAmount: float = 0.0
 
 @export var cloudCount: int = 24
-@export var heightRange: Vector2 = Vector2(-160, 40)
+@export var lowestY: float = 40.0
 
 @export var depthBias: float = 2.0
 @export var windMultiplier: float = 4.0
@@ -41,6 +41,15 @@ var blurShader := preload("res://Systems/Atmosphere/cloud_blur.gdshader")
 @export var frontScale: float = 1.3
 @export_range(0.0, 1.0) var frontAlpha: float = 0.5
 @export var frontZ: int = 10
+
+
+@export_group("Distant")
+@export_range(0.0, 1.0) var distantChance: float = 0.3
+@export var distantScale: float = 0.15
+@export var distantParallax: float = 0.003
+@export var distantDrift: float = 0.05
+@export_range(0.0, 1.0) var distantFade: float = 0.9
+@export var distantZ: int = -9
 
 
 
@@ -83,7 +92,7 @@ func _physics_process(delta: float) -> void:
 	
 	if not scattered:
 		for cloud in clouds:
-			respawn(cloud, camPos, viewSize, 0.0)
+			respawn(cloud, camPos, viewSize, Vector2.ZERO)
 		scattered = true
 	
 	var windX: float =Wind.get_wind_at(camPos).x * windMultiplier
@@ -93,14 +102,22 @@ func _physics_process(delta: float) -> void:
 		var drawn := cloud.basePos + camPos * (1.0 - cloud.parallax)
 		cloud.sprite.global_position = drawn
 		
-		var limit := viewSize.x / 2.0 + get_half_width(cloud) + 16.0
-		if drawn.x < camPos.x - limit:
-			respawn(cloud, camPos, viewSize, 1.0)
-		elif drawn.x > camPos.x + limit:
-			respawn(cloud, camPos, viewSize, -1.0)
+		var limit := viewSize / 2.0 + get_half_size(cloud) + Vector2(16, 16)
+		var off := drawn - camPos
+		
+		if off.x < -limit.x:
+			respawn(cloud, camPos, viewSize, Vector2.RIGHT)
+		elif off.x > limit.x:
+			respawn(cloud, camPos, viewSize, Vector2.LEFT)
+		elif off.y < -limit.y:
+			respawn(cloud, camPos, viewSize, Vector2.DOWN)
+		elif off.y > limit.y:
+			respawn(cloud, camPos, viewSize, Vector2.UP)
+			
+		
 
 
-func respawn(cloud: Cloud, camPos: Vector2, viewSize: Vector2, side: float) -> void:
+func respawn(cloud: Cloud, camPos: Vector2, viewSize: Vector2, side: Vector2) -> void:
 	
 	var index := randi_range(0, cloudTextures.size() - 1)
 	var layer := -1
@@ -117,7 +134,11 @@ func respawn(cloud: Cloud, camPos: Vector2, viewSize: Vector2, side: float) -> v
 	cloud.drift = lerpf(nearDrift, farDrift, cloud.depth)
 	
 	var isFront := layer <= 0 and randf() < frontChance
+	var isDistant := not isFront and randf() < distantChance
 	
+	if isDistant:
+		cloud.parallax = distantParallax
+		cloud.drift = distantDrift
 	
 	if isFront:
 		cloud.parallax = frontParallax
@@ -141,20 +162,32 @@ func respawn(cloud: Cloud, camPos: Vector2, viewSize: Vector2, side: float) -> v
 		sprite.modulate = Color(1, 1, 1, frontAlpha)
 		sprite.z_index = frontZ
 		blur = frontBlur
+	
+	if isDistant:
+		cloudScale = distantScale
+		sprite.modulate = Color.WHITE.lerp(skyColor, distantFade)
+		sprite.z_index = distantZ
+	
+	
 	sprite.material.set_shader_parameter("blurSize", blur)
 	sprite.scale = Vector2(cloudScale, cloudScale)
 	
 	
-	var drawnX: float
-	if side == 0.0:
-		drawnX = camPos.x + randf_range(-viewSize.x / 2.0, viewSize.x / 2.0)
-	else:
-		drawnX = camPos.x + side * (viewSize.x / 2.0 + get_half_width(cloud) + 8.0)
+	var half := get_half_size(cloud)
+	var drawn := camPos + Vector2(
+		randf_range(-viewSize.x / 2.0, viewSize.x / 2.0),
+		randf_range(-viewSize.y / 2.0, viewSize.y / 2.0))
 	
-	cloud.basePos = Vector2(drawnX - camPos.x * (1.0- cloud.parallax), randf_range(heightRange.x, heightRange.y))
-	sprite.global_position = cloud.basePos + camPos * (1.0 - cloud.parallax)
+	if side.x != 0.0:
+		drawn.x = camPos.x + side.x * (viewSize.x / 2.0 + half.x + 8.0)
+	if side.y != 0.0:
+		drawn.y = camPos.y + side.y * (viewSize.y / 2.0 + half.y + 8.0)
+	
+	sprite.visible = drawn.y < lowestY
+	cloud.basePos = drawn - camPos * (1.0 - cloud.parallax)
+	sprite.global_position = drawn
 	sprite.reset_physics_interpolation()
 	
 
-func get_half_width(cloud: Cloud) -> float:
-	return cloud.sprite.texture.get_width() * cloud.sprite.scale.x / 2.0
+func get_half_size(cloud: Cloud) -> Vector2:
+	return cloud.sprite.texture.get_size() * cloud.sprite.scale / 2.0

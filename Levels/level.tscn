@@ -38,6 +38,9 @@
 [ext_resource type="Resource" uid="uid://bo1hvi3kbjmf8" path="res://Terrain/Cliff/CliffPieces/CliffSide1.tres" id="35_t2rts"]
 [ext_resource type="Resource" uid="uid://dqapbpmhspabc" path="res://Terrain/Cliff/CliffPieces/CliffSide2.tres" id="36_4j6tw"]
 [ext_resource type="Script" uid="uid://cjin3suel1npj" path="res://Levels/intro.gd" id="38_8usd7"]
+[ext_resource type="Resource" uid="uid://cssyv2ab2ifdx" path="res://Terrain/Cliff/CliffPieces/CliffSide3.tres" id="38_33l6c"]
+[ext_resource type="Resource" uid="uid://drrn2a4ud42ak" path="res://Terrain/Cliff/CliffPieces/CliffSide4.tres" id="39_21k0g"]
+[ext_resource type="Resource" uid="uid://62b6i2ciemrg" path="res://Terrain/Cliff/CliffPieces/CliffSide5.tres" id="40_21k0g"]
 
 [sub_resource type="Gradient" id="Gradient_3fdi5"]
 offsets = PackedFloat32Array(0, 0.16346154, 0.50961536, 0.6682692, 0.8798077, 0.9423077, 1)
@@ -62,7 +65,7 @@ spawnIntervalMax = 4.0
 
 [node name="Parallax2D" type="Parallax2D" parent="Atmosphere" unique_id=1471320044]
 z_index = -10
-scroll_scale = Vector2(0.1, 0.1)
+scroll_scale = Vector2(0.1, 0.02)
 repeat_size = Vector2(1280, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Atmosphere/Parallax2D" unique_id=754901181]
@@ -91,11 +94,15 @@ cloudTextures = Array[Texture2D]([ExtResource("3_dvejp"), ExtResource("4_3hgmi")
 cloudLayers = Array[int]([0, 0, 1, 1, 1, 0])
 tintColor = Color(0.50366473, 0.8746536, 0.98890525, 1)
 tintAmount = 0.1
-cloudCount = 16
-depthBias = 6.0
+cloudCount = 32
+depthBias = 8.0
 windMultiplier = 12.0
 maxBlur = 0.0
 frontBlur = 1.0
+nearScale = 0.9
+farScale = 0.15
+farParallax = 0.01
+distantChance = 0.0
 
 [node name="CloudLayer" type="Node2D" parent="Atmosphere" unique_id=822335133]
 z_index = -1
@@ -143,7 +150,6 @@ visible = false
 visible = false
 
 [node name="ChapterCard" parent="." unique_id=663370339 instance=ExtResource("32_deov6")]
-visible = false
 position = Vector2(-73, -60)
 scale = Vector2(4, 4)
 holdTime = 5.5
@@ -154,7 +160,7 @@ position = Vector2(128, 0)
 [node name="TileMapLayer" type="TileMapLayer" parent="Mountain" unique_id=855504624]
 tile_set = ExtResource("32_pf7nj")
 script = ExtResource("34_tse5p")
-pieces = Array[ExtResource("35_33l6c")]([ExtResource("35_t2rts"), ExtResource("36_4j6tw")])
+pieces = Array[ExtResource("35_33l6c")]([ExtResource("35_t2rts"), ExtResource("36_4j6tw"), ExtResource("38_33l6c"), ExtResource("39_21k0g"), ExtResource("40_21k0g")])
 
 [node name="Props" type="Node2D" parent="Mountain/TileMapLayer" unique_id=1784093196]
 

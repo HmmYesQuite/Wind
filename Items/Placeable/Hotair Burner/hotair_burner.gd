@@ -8,11 +8,21 @@ var vessel: Vessel
 @export_storage var fuelCount: int = 0
 @export_storage var burnLeft: float = 0.0
 @export_storage var heat: float = 0.0
-@export_storage var targetLift: float = 1.0
+
+@export_storage var setting: float = 0.0
 @export_storage var currentLift: float = 1.0
 
+@export var climbRate: float = 0.25
+@export var ventRate: float = 0.05 # venting is for when the player wants to go down. Might add an animation on the little pull thingy
+@export var minLift: float = 0.0
+@export var maxLift: float = 4.0
+
+
+var rate: float = 0.0
+
 @export var heatSpeed: float = 0.2
-@export var liftSpeed: float = 0.5
+
+
 
 @onready var glow: PointLight2D = $Glow
 
@@ -63,27 +73,38 @@ func _physics_process(delta: float) -> void:
 	if vessel == null:
 		return
 	
-	if burnLeft <= 0 and fuelCount > 0 and targetLift > 1.0:
+	var climbing := setting > 0.0
+	
+	if climbing and burnLeft <= 0.0 and fuelCount > 0:
 		fuelCount -= 1
 		burnLeft = fuelItem.burnTime
 		if fuelCount == 0:
 			fuelItem = null
 	
 	var targetHeat := 0.0
+	if climbing and burnLeft > 0.0:
+		targetHeat = setting
 	
-	if burnLeft > 0:
-		burnLeft -= delta
-		targetHeat = 1.0
 	heat = move_toward(heat, targetHeat, heatSpeed * delta)
 	
-	var maxLift := 1.0 + heat
-	var goal := minf(targetLift, maxLift)
-	currentLift = move_toward(currentLift, goal, liftSpeed * delta)
+	if setting < 0.0:
+		rate = setting * ventRate * currentLift
+	else:
+		rate = heat * climbRate * currentLift * maxf(0.0, 1.0 - currentLift / maxLift)
+		burnLeft = maxf(burnLeft - heat * delta, 0.0)
 	
+	currentLift = maxf(currentLift + rate * delta, minLift)
 	
 
-func change_target(amount: float) -> void:
-	targetLift = clampf(targetLift + amount, 0.0, 2.0)
+func change_setting(amount: float) -> void:
+	setting = clampf(setting + amount, -1.0,  1.0)
+	
+
+
+func get_rate_display() -> float:
+	if setting < 0.0:
+		return setting
+	return heat
 
 func _exit_tree() -> void:
 	

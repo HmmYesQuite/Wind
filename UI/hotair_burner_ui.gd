@@ -37,12 +37,12 @@ func _input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	if burner == null:
 		return
-	place_marker(targetMarker, burner.targetLift)
-	place_marker(liftMarker, burner.currentLift)
+	place_marker(targetMarker, burner.setting)
+	place_marker(liftMarker, burner.get_rate_display())
 	loadedSlot.show_item(burner.fuelItem, burner.fuelCount)
 
 func place_marker(marker: TextureRect, value: float) -> void:
-	var y := remap(value, 0.0, 2.0, barBottom, barTop)
+	var y := remap(value, -1.0, 1.0, barBottom, barTop)
 	marker.position.y = roundf(y - marker.size.y / 2.0)
 
 
@@ -88,9 +88,9 @@ func add_fuel(item: ItemData) -> void:
 		SaveManager.request_save()
 
 func increase_lift() -> void:
-	burner.change_target(liftStep)
+	burner.change_setting(liftStep)
 func decrease_lift() -> void:
-	burner.change_target(-liftStep)
+	burner.change_setting(-liftStep)
 
 
 func close() -> void:

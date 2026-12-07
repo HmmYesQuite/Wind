@@ -32,10 +32,16 @@ func bake() -> void:
 			
 			if object == null or object.item == null:
 				continue
+			
+			var settings = object.get("settings")
+			if settings == null:
+				settings = {}
+			
 			objects.append({
 				"item": object.item,
 				"cell": layer.local_to_map(object.position) - rect.position,
-				"chance": object.chance
+				"chance": object.chance,
+				"settings": settings.duplicate(),
 			})
 		piece.objects = objects
 		

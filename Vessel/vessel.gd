@@ -85,7 +85,7 @@ func get_lift_multiplier() -> float:
 	for burner: hotair_burner in get_tree().get_nodes_in_group("burners"):
 		if burner.vessel == self:
 			extra += burner.currentLift - 1.0 # if default is changed make sure to change this
-	return clampf(1.0 + extra, 0.0, 2.0) #2.0 is max, change if needed
+	return maxf(1.0 + extra, 0.0)
 
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:

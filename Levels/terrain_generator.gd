@@ -51,7 +51,10 @@ func spawn_objects(piece: CliffPiece, topLeft: Vector2i, rng: RandomNumberGenera
 		if rng.randf() > object["chance"]:
 			continue
 		
-		place_object(object["item"], topLeft + object["cell"])
+		var thing := place_object(object["item"], topLeft + object["cell"])
+		var settings: Dictionary = object.get("settings", {})
+		
+		SaveManager.apply(thing, settings)
 
 func fill_right(piece: CliffPiece, topLeft: Vector2i) -> void:
 	var size := piece.pattern.get_size()

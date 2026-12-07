@@ -9,6 +9,7 @@ class_name PieceObject
 
 @export_range(0.0, 1.0) var chance := 1.0 #might have a seperate system for "broken-nes" where things are missing
 
+@export var settings: Dictionary[String, Variant] = {}
 
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
