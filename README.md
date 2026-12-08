@@ -39,6 +39,22 @@ Pressing F3 will skip ahead a bit in the day.
 
 
 Most recent devlog summary:
+WEEK 7:
+
+Changes:
+
+Chapter 1 - There is now an intro cutscene. The player starts asleep on the ship, then wakes up and stands, and then they can walk around. Then the camera pans to the chapter title card, and after it fades, the main game starts. The cutscene has two custom animations for the player: Sleeping and waking up.
+
+Main menu - New main menu button on the pause menu. The Main menu has some basic buttons, mostly copied over from the pause menu. Everything is untextured now; next week I plan on texturing them. New game is on the menu; it creates a new save file and resets everything. The save system got some small improvements; it now saves what "progress" things have happened, such as seeing the intro or seeing some of the tutorial tips.
+
+Hot air Burner rework - I wasn't too happy with how the hot air burner was working. Before, you would choose the exact height you would want to be at, and then once your fuel ran out, you would fall back down to 0. Now you increase the rate of change; you must have fuel in the burner to increase the lift. There is still a max height you can reach, but it's through air pressure, much more realistic. Going down doesn't need fuel in the burner. I might hook up a more visual representation of "venting" air to go down.
+
+Propeller - A new placable propeller pushes the ship in the opposite direction. Use E to toggle it on or off. The propeller at the end has an animation of it spinning. It places directionally based on the way the player is facing. The propeller is not craftable yet.
+
+Terrain - New cliff piece builder tool, makes it easier to make a lot of pieces. It also lets me put objects in the pieces and choose the data.
+
+Clouds - Improved them by making them cover the whole sky vertically instead of just horizontally. They also leave and enter the screen slightly better.
+
 
 WEEK 6:
 
