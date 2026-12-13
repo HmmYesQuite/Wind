@@ -1,6 +1,8 @@
 shader_type canvas_item;
 render_mode unshaded;
 
+//shader name should be changed later for clarity
+
 uniform float blurSize = 0.0;
 uniform float haze : hint_range(0.0, 1.0) = 0.0;
 global uniform vec4 cloudLight;
@@ -53,6 +55,7 @@ void fragment() {
 	
 	vec3 color = mix(cloudShade.rgb, cloudLight.rgb, shade);
 	
+	//for the highlighted edges
 	float ahead = texture(TEXTURE, UV + sunDir * TEXTURE_PIXEL_SIZE * rimWidth).a;
 	float edge = (1.0 - ahead) * cloudRim.a;
 	color = mix(color, cloudRim.rgb, edge);

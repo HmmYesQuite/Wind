@@ -30,18 +30,31 @@
 [ext_resource type="Resource" uid="uid://2rrxkygd64qi" path="res://Items/Uniques/Pocket Watch.tres" id="23_nflnv"]
 [ext_resource type="Resource" uid="uid://b5ppq8nujfruu" path="res://Items/Uniques/Unique Coin.tres" id="24_3kmy4"]
 [ext_resource type="Script" uid="uid://cdsdqso1ljom5" path="res://Levels/day_night.gd" id="30_3fdi5"]
+[ext_resource type="Script" uid="uid://ckjts2sxaj8xq" path="res://Items/recipe.gd" id="30_ply2f"]
+[ext_resource type="Resource" uid="uid://ia630xkfjyom" path="res://Items/Recipes/Fishing Rod.tres" id="31_oqntg"]
 [ext_resource type="PackedScene" uid="uid://cj8ibrv4ncvdf" path="res://UI/chapter_card.tscn" id="32_deov6"]
+[ext_resource type="Resource" uid="uid://gto5ylxl6ngq" path="res://Items/Recipes/Workbench.tres" id="32_n3ayw"]
 [ext_resource type="TileSet" uid="uid://cfjw2fd8k4mdc" path="res://Assets/wind_tileset.tres" id="32_pf7nj"]
 [ext_resource type="PackedScene" uid="uid://desps6wn5jvmq" path="res://UI/blueprint_ui.tscn" id="32_vawf4"]
+[ext_resource type="Resource" uid="uid://bole7uwcg7cgj" path="res://Items/Recipes/Wood Platform.tres" id="33_p4cle"]
 [ext_resource type="PackedScene" uid="uid://cji67hnohg1f1" path="res://UI/hotair_burner_ui.tscn" id="33_pf7nj"]
+[ext_resource type="Resource" uid="uid://cgbl24pg3sv7l" path="res://Items/Recipes/Wood Frame.tres" id="34_n087y"]
 [ext_resource type="Script" uid="uid://b6a3pxx22yl47" path="res://Levels/terrain_generator.gd" id="34_tse5p"]
 [ext_resource type="Script" uid="uid://vyct0mktwlxs" path="res://Terrain/Cliff/cliff_piece.gd" id="35_33l6c"]
 [ext_resource type="Resource" uid="uid://bo1hvi3kbjmf8" path="res://Terrain/Cliff/CliffPieces/CliffSide1.tres" id="35_t2rts"]
+[ext_resource type="Resource" uid="uid://dgnu1c26se6kb" path="res://Items/Recipes/Stone Axe.tres" id="35_wcipo"]
 [ext_resource type="Resource" uid="uid://dqapbpmhspabc" path="res://Terrain/Cliff/CliffPieces/CliffSide2.tres" id="36_4j6tw"]
+[ext_resource type="Resource" uid="uid://i7oq26ivami1" path="res://Items/Recipes/Stone Knife.tres" id="36_yf7rk"]
+[ext_resource type="Resource" uid="uid://dxyuletapjbq0" path="res://Items/Recipes/Rope.tres" id="37_fmy0k"]
 [ext_resource type="Script" uid="uid://cjin3suel1npj" path="res://Levels/intro.gd" id="38_8usd7"]
 [ext_resource type="Resource" uid="uid://cssyv2ab2ifdx" path="res://Terrain/Cliff/CliffPieces/CliffSide3.tres" id="38_33l6c"]
+[ext_resource type="Resource" uid="uid://bo0qb72073l2s" path="res://Items/Recipes/Rope Bridge.tres" id="38_ntwpu"]
+[ext_resource type="Resource" uid="uid://bgm4p3r334hry" path="res://Items/Recipes/Storage Chest.tres" id="39_011lf"]
 [ext_resource type="Resource" uid="uid://drrn2a4ud42ak" path="res://Terrain/Cliff/CliffPieces/CliffSide4.tres" id="39_21k0g"]
 [ext_resource type="Resource" uid="uid://62b6i2ciemrg" path="res://Terrain/Cliff/CliffPieces/CliffSide5.tres" id="40_21k0g"]
+[ext_resource type="Resource" uid="uid://c85gxkh4ckl73" path="res://Items/Recipes/Lantern.tres" id="40_g5qva"]
+[ext_resource type="Resource" uid="uid://dvgq1vqo07xjq" path="res://Items/Recipes/Hotair Burner.tres" id="41_kqel0"]
+[ext_resource type="Resource" uid="uid://d0g1rdnto4mtv" path="res://Items/Recipes/Propeller.tres" id="42_nf2ov"]
 
 [sub_resource type="Gradient" id="Gradient_3fdi5"]
 offsets = PackedFloat32Array(0, 0.35, 0.5, 0.7, 1)
@@ -182,6 +195,7 @@ inventoryUi = NodePath("../InventoryUi")
 
 [node name="InventoryUi" parent="." unique_id=607908678 instance=ExtResource("23_1sae0")]
 visible = false
+recipes = Array[ExtResource("30_ply2f")]([ExtResource("31_oqntg"), ExtResource("32_n3ayw"), ExtResource("33_p4cle"), ExtResource("34_n087y"), ExtResource("35_wcipo"), ExtResource("36_yf7rk"), ExtResource("37_fmy0k"), ExtResource("38_ntwpu"), ExtResource("39_011lf"), ExtResource("40_g5qva"), ExtResource("41_kqel0"), ExtResource("42_nf2ov")])
 
 [node name="PauseMenu" parent="." unique_id=1508378115 instance=ExtResource("17_jjxhf")]
 visible = false

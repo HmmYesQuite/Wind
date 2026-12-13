@@ -72,7 +72,7 @@ void fragment() {
 	float star = 0.0;
 	if (random(pix) < starAmount)
 	{
-		star = 1.0;
+		star = 1.0 - (sin((TIME + pix.x + pix.y) * 3.0) / 3.0);
 	}
 	star *= 1.0 - glowFade;
 	star *= horizonGradient;

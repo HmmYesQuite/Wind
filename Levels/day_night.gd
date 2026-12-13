@@ -3,7 +3,7 @@ class_name DayNight
 
 @export var dayLength: float = 300.0
 @export var colors: Gradient
-@export var debugTimeSpeed: float = 5.0
+@export var debugTimeSpeed: float = 1.0
 @export var sunOffset : float = 0.15
 var sunAngle : float
 var sunHeight : float
