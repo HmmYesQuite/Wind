@@ -19,7 +19,7 @@ class_name  CloudField
 
 @export var maxBlur: float = 3.0
 @export var frontBlur: float = 2.0
-var blurShader := preload("res://Systems/Atmosphere/cloud_blur.gdshader")
+var blurShader := preload("res://Shaders/cloud_blur.gdshader")
 
 @export_group("Near (depth 0)")
 @export var nearScale: float = 1.0
@@ -154,22 +154,25 @@ func respawn(cloud: Cloud, camPos: Vector2, viewSize: Vector2, side: Vector2) ->
 	
 	var cloudScale := lerpf(nearScale, farScale, cloud.depth)
 	
-	sprite.modulate = Color.WHITE.lerp(skyColor, cloud.depth * farFade)
+	sprite.modulate = Color.WHITE
+	var haze := cloud.depth * farFade
 	sprite.z_index = int(round(lerpf(float(nearZ), float(farZ), cloud.depth)))
 	var blur := cloud.depth * maxBlur
 	if isFront:
 		cloudScale = frontScale
 		sprite.modulate = Color(1, 1, 1, frontAlpha)
+		haze = 0.0
 		sprite.z_index = frontZ
 		blur = frontBlur
 	
 	if isDistant:
 		cloudScale = distantScale
-		sprite.modulate = Color.WHITE.lerp(skyColor, distantFade)
+		haze = distantFade
 		sprite.z_index = distantZ
 	
 	
 	sprite.material.set_shader_parameter("blurSize", blur)
+	sprite.material.set_shader_parameter("haze", haze)
 	sprite.scale = Vector2(cloudScale, cloudScale)
 	
 	

@@ -50,6 +50,8 @@ var rng := RandomNumberGenerator.new()
 var body := Polygon2D.new()
 var rim := Line2D.new()
 
+var cloudShader := preload("res://Shaders/cloud_blur.gdshader")
+
 var visiblePoint: Vector2
 var visibleAmount: float
 
@@ -62,6 +64,10 @@ func _ready() -> void:
 	
 	body.z_index = -3
 	add_child(body)
+	var bodyMaterial := ShaderMaterial.new()
+	bodyMaterial.shader = cloudShader
+	bodyMaterial.set_shader_parameter("sideLight", 0.0)
+	body.material = bodyMaterial
 	rim.z_index = -2
 	rim.width = 1.0 / absf(global_scale.y)
 	rim.default_color = rimColor
@@ -142,6 +148,9 @@ func update_clouds() -> void:
 		var sprite := Sprite2D.new()
 		
 		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		var cloudMaterial := ShaderMaterial.new()
+		cloudMaterial.shader = cloudShader
+		sprite.material = cloudMaterial
 		add_child(sprite)
 		clouds.append(sprite)
 		cloudSlots.append(-999999)
@@ -166,7 +175,8 @@ func update_clouds() -> void:
 			var depth := rng.randf()
 			cloudDepths[i] = depth
 			sprite.scale = Vector2.ONE * lerpf(1.0, backScale, depth) * rng.randf_range(0.9, 1.1) * cloudScale
-			sprite.modulate = Color.WHITE.lerp(fadeColor, depth * backFade)
+			sprite.modulate = Color.WHITE
+			sprite.material.set_shader_parameter("haze", depth * backFade)
 			sprite.z_index = int(round(lerpf(1.0, -1.0, depth)))
 			sprite.reset_physics_interpolation()
 			sprite.texture = cloudTextures[rng.randi_range(0, cloudTextures.size()-1)]

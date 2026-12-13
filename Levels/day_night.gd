@@ -3,7 +3,7 @@ class_name DayNight
 
 @export var dayLength: float = 300.0
 @export var colors: Gradient
-@export var debugTimeSpeed: float = 35.0
+@export var debugTimeSpeed: float = 5.0
 @export var sunOffset : float = 0.15
 var sunAngle : float
 var sunHeight : float
@@ -17,6 +17,9 @@ func _process(delta: float) -> void:
 	
 	if GameInput.is_action_just_pressed("debug_time"):
 		time += 0.25
+	
+	if time >= 1.0:
+		time -= 1.0
 	
 	sunAngle = time * TAU + sunOffset
 	sunHeight = (sin(sunAngle) + 1.0) / 2.0

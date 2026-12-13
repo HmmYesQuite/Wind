@@ -14,6 +14,8 @@ uniform vec4 glowColor : source_color = vec4(1.0,1.0,1.0,1.0);
 uniform float glowRadius = 60.0;
 uniform float sunRadius = 5.0;
 uniform vec4 sunColor : source_color = vec4(1.0,1.0,0.8,1.0);
+uniform float horizonFade : hint_range(1.0, 30.0) = 4.0;
+uniform float starAmount : hint_range(0.0, 0.05, 0.001) = 0.006;
 
 const float BAYER[16] = float[16](0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0, 3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0); //Custome dither pattern
 
@@ -27,6 +29,12 @@ float band(float value, vec2 pix, float steps)
 	
 	return value;
 	
+}
+
+float random(vec2 pix)
+{
+	vec2 K1 = vec2( 23.14069263277926, 2.665144142690225 ); // found this func for random online
+	return fract(cos(dot(pix ,K1)) * 12345.6789);
 }
 
 void fragment() {
@@ -43,13 +51,14 @@ void fragment() {
 	float sunDist = length(pix - sunPos);
 	float glow = clamp(1.0 - sunDist / glowRadius, 0.0, 1.0);
 	
-	float sunUp = 1.0;
-	if (sunPos.y - horizonY >= 0.0)
-	{
-		sunUp = 0.0;
-	}
+	
+	float sunUp = clamp(1.0 - (pix.y - horizonY) / horizonFade, 0.0, 1.0);
+	//sunUp = band(sunUp, pix, 1.0); Use if band is wanted, it looks a bit too dithered tho
+	
 	
 	glow = glow * glow;
+	float glowFade = clamp(1.0 - (sunPos.y - horizonY) / 20.0, 0.0 ,1.0);
+	glow *= glowFade;
 	glow = band(glow, pix, float(skySteps));
 	
 	float sun = 0.0;
@@ -60,7 +69,16 @@ void fragment() {
 	glow *= sunUp;
 	sun *= sunUp;
 	
+	float star = 0.0;
+	if (random(pix) < starAmount)
+	{
+		star = 1.0;
+	}
+	star *= 1.0 - glowFade;
+	star *= horizonGradient;
+	
 	vec4 mixedGradient = mix(horizonColor, topColor, horizonGradient);
+	mixedGradient = mix(mixedGradient, vec4(1.0), star);
 	mixedGradient = mix(mixedGradient, glowColor, glow);
 	mixedGradient = mix(mixedGradient, sunColor, sun);
 	

@@ -140,3 +140,26 @@ common/physics_interpolation=true
 textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+
+[shader_globals]
+
+cloudLight={
+"type": "color",
+"value": Color(0.85490197, 0.90588236, 0.9529412, 1)
+}
+cloudShade={
+"type": "color",
+"value": Color(0.24705882, 0.7058824, 0.9529412, 1)
+}
+cloudHaze={
+"type": "color",
+"value": Color(0.43137255, 0.7176471, 0.8901961, 1)
+}
+cloudRim={
+"type": "color",
+"value": Color(1, 1, 1, 1)
+}
+sunDir={
+"type": "vec2",
+"value": Vector2(0, -1)
+}
