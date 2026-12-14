@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dqrgml12p3r6n"]
+
+[ext_resource type="Shader" uid="uid://c6gpbecloqsig" path="res://Shaders/Sky_Shader.gdshader" id="1_as8s8"]
+[ext_resource type="Script" uid="uid://b7fryct70dy2b" path="res://Levels/SkyVisuals.gd" id="2_rb3ai"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_33l6c"]
+shader = ExtResource("1_as8s8")
+shader_parameter/rectSize = Vector2(160, 90)
+shader_parameter/horizonY = 75.0
+shader_parameter/dither = 0.750000035625
+shader_parameter/skySteps = 4
+shader_parameter/topColor = Color(0.13333334, 0.6156863, 0.9490196, 1)
+shader_parameter/horizonColor = Color(0.43137255, 0.7176471, 0.8901961, 1)
+shader_parameter/sunPos = Vector2(40, 40)
+shader_parameter/glowColor = Color(1, 1, 1, 1)
+shader_parameter/glowRadius = 40.0
+shader_parameter/sunRadius = 5.0
+shader_parameter/sunColor = Color(1, 1, 0.8, 1)
+shader_parameter/horizonFade = 4.0
+shader_parameter/starAmount = 0.006
+
+[sub_resource type="Gradient" id="Gradient_3skxm"]
+offsets = PackedFloat32Array(0, 0.35, 0.5, 0.7, 1)
+colors = PackedColorArray(0.05490196, 0.078431375, 0.1882353, 1, 0.05490196, 0.078431375, 0.1882353, 1, 0.35686275, 0.2901961, 0.61960787, 1, 0.13333334, 0.6156863, 0.9490196, 1, 0.13333334, 0.6156863, 0.9490196, 1)
+
+[sub_resource type="Gradient" id="Gradient_7rjfw"]
+offsets = PackedFloat32Array(0, 0.35, 0.5, 0.7, 1)
+colors = PackedColorArray(0.14901961, 0.1882353, 0.3529412, 1, 0.14901961, 0.1882353, 0.3529412, 1, 1, 0.6039216, 0.36078432, 1, 0.43137255, 0.7176471, 0.8901961, 1, 0.43137255, 0.7176471, 0.8901961, 1)
+
+[sub_resource type="Gradient" id="Gradient_l3wbc"]
+offsets = PackedFloat32Array(0.5, 0.7)
+colors = PackedColorArray(1, 0.8235294, 0.47843137, 1, 1, 1, 1, 1)
+
+[sub_resource type="Gradient" id="Gradient_6yn0q"]
+offsets = PackedFloat32Array(0, 0.35, 0.5, 0.7, 1)
+colors = PackedColorArray(0.23137255, 0.2901961, 0.47058824, 1, 0.23137255, 0.2901961, 0.47058824, 1, 1, 0.7882353, 0.627451, 1, 0.85490197, 0.90588236, 0.9529412, 1, 0.85490197, 0.90588236, 0.9529412, 1)
+
+[sub_resource type="Gradient" id="Gradient_bntju"]
+offsets = PackedFloat32Array(0, 0.35, 0.5, 0.7, 1)
+colors = PackedColorArray(0.105882354, 0.14117648, 0.28235295, 1, 0.105882354, 0.14117648, 0.28235295, 1, 0.5411765, 0.3529412, 0.61960787, 1, 0.24705882, 0.7058824, 0.9529412, 1, 0.24705882, 0.7058824, 0.9529412, 1)
+
+[node name="SkyLayer" type="CanvasLayer" unique_id=1731507760]
+layer = -10
+
+[node name="Sky" type="ColorRect" parent="." unique_id=1313341312]
+material = SubResource("ShaderMaterial_33l6c")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_rb3ai")
+topColors = SubResource("Gradient_3skxm")
+horizonColors = SubResource("Gradient_7rjfw")
+glowColors = SubResource("Gradient_l3wbc")
+cloudLightColors = SubResource("Gradient_6yn0q")
+cloudShadeColors = SubResource("Gradient_bntju")

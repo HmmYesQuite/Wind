@@ -15,12 +15,12 @@ objects = Array[Dictionary]([{
 "cell": Vector2i(19, 14),
 "chance": 1.0,
 "item": ExtResource("1_7scyy"),
-"settings": {}
+"settings": Dictionary[String, Variant]({})
 }, {
 "cell": Vector2i(21, 14),
 "chance": 1.0,
 "item": ExtResource("2_1fdwr"),
-"settings": {}
+"settings": Dictionary[String, Variant]({})
 }, {
 "cell": Vector2i(20, 12),
 "chance": 1.0,
