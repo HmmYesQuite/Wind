@@ -51,7 +51,8 @@ float starAt(vec2 pix, float amount)
 	float speed = 0.5 + random(pix + 7.0) * 2.5;
 	float twinkle = sin(TIME * speed + random(pix + 13.0) * TAU);
 	
-	return 0.65 + twinkle * 0.35;
+	float fade = clamp((amount - random(pix)) / (amount * 0.2), 0.0, 1.0);
+	return (0.65 + twinkle * 0.35) * fade;
 }
 
 void fragment() {
@@ -90,7 +91,8 @@ void fragment() {
 	night *= 1.0 - smoothstep(horizonY * 0.5, horizonY, pix.y);
 	
 	//simulation of milky way streak in the sky
-	float milkyWay = 1.0 - abs(pix.y - 55.0 + pix.x * 0.35) / 22.0; //in the future maybe it should drift or have vars for its position and params
+	float tilt = 0.35 + sin(TIME * 0.05) * 0.08;
+	float milkyWay = 1.0 - abs(pix.y - 27.0 + (pix.x - 80.0) * tilt) / 22.0; //in the future maybe it should drift or have vars for its position and params
 	milkyWay = clamp(milkyWay, 0.0, 1.0);
 	
 	float star = starAt(pix, starAmount * (1.0 + milkyWay * 4.0));

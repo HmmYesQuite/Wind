@@ -30,7 +30,7 @@ layout_mode = 2
 
 [node name="Title" type="Label" parent="Center/Buttons" unique_id=1130650122]
 layout_mode = 2
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 32
 text = "Wind"
 horizontal_alignment = 1
 
