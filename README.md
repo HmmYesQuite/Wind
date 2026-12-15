@@ -39,6 +39,19 @@ Pressing F3 will skip ahead a bit in the day.
 
 
 Most recent devlog summary:
+WEEK 8:
+
+Changes:
+
+Sky shader: Replaced the old parallax2d sky picture with a colorRect on its own layer, and a shader was attached. The shader has pixel snapping to fit the pixel size of the game. It has a gradient to blend the horizon with the top of the sky vertically. Color bands were added to separate some of the color groups; dithering was added to make this look feel better. The band() function takes care of this. A sun was added that follows a circular path. The sun has a glow that changes colors when near the horizon. When the sun goes behind the horizon, it gets hidden and fades away. During the night, stars will appear and form a basic Milky Way visual. Throughout the day, the sky colors will change based on the lighting. The world tint was also updated to tint the rest of the game to these colors.
+
+Cloud Shader: The old shader I had to blur the clouds was repurposed to improve the looks of the clouds following the updates to the sky shader. The colors in the cloud textures were turned into a light-to-dark value. It uses these colors to get its shade, haze, edge colors, and sun direction. Far-away clouds get hazy and a different tint. The shader was also added to the clouds you see in the layer you fish in.
+
+Moving to PC: Moved the game from my Mac to my pc; had to make some changes to the version to get it to go over properly.
+
+Art: Plenty of artwork was made for next week for things like foliage, new rock types, and more wood pieces.
+
+
 WEEK 7:
 
 Changes:
