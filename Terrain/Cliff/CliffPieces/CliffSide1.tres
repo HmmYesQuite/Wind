@@ -8,3 +8,4 @@ tile_data = PackedInt32Array(0, 458752, 1, 65536, 458752, 1, 131072, 458752, 1, 
 [resource]
 script = ExtResource("1_g7a8a")
 pattern = SubResource("TileMapPattern_g7a8a")
+bottomAnchor = Vector2i(0, 10)

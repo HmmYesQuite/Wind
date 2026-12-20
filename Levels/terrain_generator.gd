@@ -2,12 +2,15 @@ extends HullLayer
 class_name TerrainGenerator
 
 @export var pieces: Array[CliffPiece] = []
-@export var cliffHeight: int = 384
+@export var chapterPieces: Array[int] = []
+@export var transitions: Array[CliffPiece] = []
 @export var bottomRow: int = 16
 @export var fillSource: int = 0
 @export var fillTile := Vector2i(8, 1)
 @onready var buildLayer: HullLayer = self
-
+@export var backLayer: TileMapLayer
+@export var cloudScene: PackedScene
+@export var cloudParent: Node2D
 
 var placed: Dictionary[Vector2i, Node2D] = {}
 var builtCell: Dictionary[Vector2i, ItemData] = {}
@@ -24,30 +27,48 @@ func _ready() -> void:
 
 func generate(genSeed: int) -> void:
 	clear()
+	backLayer.clear()
 	
 	var rng := RandomNumberGenerator.new()
 	rng.seed = genSeed
 	var objectRng := RandomNumberGenerator.new() #separate so markers dont mess with the layout
 	objectRng.seed = genSeed + 1 
 	
-	var bottom := bottomRow
+	var point := Vector2i(0, bottomRow)
 	var below: CliffPiece = null
 	
-	while bottomRow - bottom < cliffHeight:
-		var piece := choose_piece(below, rng)
-		if piece == null or piece.pattern == null:
-			break
+	for chapter in chapterPieces.size():
+		for i in chapterPieces[chapter]:
+			
+			var piece := choose_piece(below, rng)
+			if piece == null or piece.pattern == null:
+				break
 		
-		var size := piece.pattern.get_size()
-		var topLeft := Vector2i(piece.offset.x, bottom - size.y)
+			point = place_pieces(piece, point, objectRng)
+			below = piece #goes bottom to top so juse use last built piece. Change if switching to nonlinear
+		if chapter < transitions.size():
+			point = place_pieces(transitions[chapter], point, objectRng)
+			below = transitions[chapter]
 		
-		set_pattern(topLeft, piece.pattern)
-		fill_right(piece, topLeft)
-		spawn_objects(piece,topLeft, objectRng)
 		
-		bottom -= size.y
-		below = piece #goes bottom to top so juse use last built piece. Change if switching to nonlinear
+func place_pieces(piece: CliffPiece, point: Vector2i, rng: RandomNumberGenerator) -> Vector2i:
+	var topLeft := point - piece.bottomAnchor
+	
+	set_pattern(topLeft, piece.pattern)
+	if piece.backPattern != null:
+		backLayer.set_pattern(topLeft + piece.backOffset, piece.backPattern)
+	fill_right(piece, topLeft)
+	spawn_objects(piece,topLeft, rng)
+	
+	if piece.hasClouds:
+		spawn_clouds(topLeft.y + piece.cloudRow)
+	return topLeft + piece.topAnchor
 
+func spawn_clouds(row: int) -> void:
+	var clouds := cloudScene.instantiate() as CloudLayer
+	
+	clouds.position = Vector2(0, row * tile_set.tile_size.y)
+	cloudParent.add_child(clouds)
 
 func spawn_objects(piece: CliffPiece, topLeft: Vector2i, rng: RandomNumberGenerator) -> void:
 	for object in piece.objects:

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bcg03le5auhwu"]
+
+[ext_resource type="Script" uid="uid://cg71sca4yrow3" path="res://Systems/Atmosphere/cloud_layer.gd" id="1_gcobv"]
+[ext_resource type="Texture2D" uid="uid://c060mjerlbwbd" path="res://Assets/Clouds/CloudLayer1.png" id="2_73pya"]
+[ext_resource type="Texture2D" uid="uid://dmb4kaaa0di3b" path="res://Assets/Clouds/CloudLayer2.png" id="3_dgtd2"]
+[ext_resource type="Texture2D" uid="uid://cuv2o5uv4bj63" path="res://Assets/Clouds/CloudLayer3.png" id="4_xj8fi"]
+
+[node name="CloudLayer" type="Node2D" unique_id=697056835]
+z_index = -1
+scale = Vector2(0.4, 0.4)
+script = ExtResource("1_gcobv")
+cloudTextures = Array[Texture2D]([ExtResource("2_73pya"), ExtResource("3_dgtd2"), ExtResource("4_xj8fi")])
+cloudSpacing = 32.0
+cloudScale = 2.0
+waveLength = 240.0

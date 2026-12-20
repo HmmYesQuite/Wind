@@ -15,3 +15,4 @@ objects = Array[Dictionary]([{
 "item": ExtResource("1_j7vbw"),
 "settings": Dictionary[String, Variant]({})
 }])
+bottomAnchor = Vector2i(0, 30)

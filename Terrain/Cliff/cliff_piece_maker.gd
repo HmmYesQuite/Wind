@@ -22,9 +22,39 @@ func bake() -> void:
 		var piece: CliffPiece = load(fileName) if ResourceLoader.exists(fileName) else CliffPiece.new()
 		#check for if allready is baked 
 		
+		var top := layer.get_node_or_null("Top") as Marker2D
+		var bottom := layer.get_node_or_null("Bottom") as Marker2D
+		
 		var rect := layer.get_used_rect()
 		piece.pattern = layer.get_pattern(cells)
 		piece.offset = rect.position
+		
+		var back := layer.get_node_or_null("Back") as TileMapLayer
+		if back != null:
+			var backRect := back.get_used_rect()
+			piece.backPattern = back.get_pattern(back.get_used_cells())
+			piece.backOffset = backRect.position - rect.position
+			
+		else:
+			piece.backPattern = null
+		
+		var clouds := layer.get_node_or_null("Clouds") as Marker2D
+		piece.hasClouds = clouds != null
+		
+		if clouds != null:
+			piece.cloudRow = layer.local_to_map(clouds.position).y - rect.position.y
+		
+		if top != null:
+			piece.topAnchor = layer.local_to_map(top.position) - rect.position
+		else:
+			piece.topAnchor = Vector2i(first_x_in_row(cells, rect.position.y) - rect.position.x, 0)
+			
+		if bottom != null:
+			piece.bottomAnchor = layer.local_to_map(bottom.position) - rect.position
+		else:
+			piece.bottomAnchor = Vector2i(first_x_in_row(cells, rect.end.y - 1) - rect.position.x, rect.size.y)
+		
+		
 		
 		var objects: Array[Dictionary] = []
 		for marker in layer.get_children():
@@ -49,6 +79,15 @@ func bake() -> void:
 		
 		
 
+
+func first_x_in_row(cells: Array[Vector2i], row: int) -> int:
+	var nearest := 10000
+	for cell in cells:
+		if cell.x <= nearest and cell.y == row:
+			nearest = cell.x
+			
+	
+	return nearest
 
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
