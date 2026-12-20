@@ -89,7 +89,13 @@ func save_key() -> String:
 	
 func to_save() -> Dictionary:
 	if vessel == null:
-		return {}
+		if not is_on_floor():
+			return {}
+		
+		return {
+			"ship": "",
+			"position":global_position
+		}
 	return {
 		"ship": String(vessel.name),
 		"position": position,
@@ -100,10 +106,17 @@ func load_save(data: Dictionary) -> void:
 	var ship: Vessel = get_tree().current_scene.get_node_or_null(data["ship"])
 	
 	if ship == null: # on terrain or mid air
+		transfer_to(null)
+		global_position = data["position"]
+		velocity = Vector2.ZERO
+		reset_physics_interpolation()
+		visual.global_position = global_position
+		visual.reset_physics_interpolation()
 		return
 	
 	if vessel != ship:
 		transfer_to(ship)
+		
 	
 	
 	position = data["position"]

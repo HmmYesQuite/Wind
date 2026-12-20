@@ -17,7 +17,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	var t := 1.0 - exp(-zoomSpeed * delta)
-	zoom = zoom.lerp(targetZoom, t)
+	zoom = zoom.lerp(targetZoom /1.5, t)
 	offset = offset.lerp(targetOffset, t)
 	
 	if not holding:

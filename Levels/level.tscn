@@ -51,12 +51,16 @@
 [ext_resource type="Resource" uid="uid://c85gxkh4ckl73" path="res://Items/Recipes/Lantern.tres" id="40_g5qva"]
 [ext_resource type="Resource" uid="uid://dvgq1vqo07xjq" path="res://Items/Recipes/Hotair Burner.tres" id="41_kqel0"]
 [ext_resource type="Resource" uid="uid://d0g1rdnto4mtv" path="res://Items/Recipes/Propeller.tres" id="42_nf2ov"]
+[ext_resource type="Shader" uid="uid://c2o5xux88j6id" path="res://Shaders/lighting.gdshader" id="43_3o7ty"]
 [ext_resource type="Resource" uid="uid://dom6lt2s6bay7" path="res://Terrain/Cliff/CliffPieces/CliffSide6.tres" id="54_ply2f"]
 [ext_resource type="Resource" uid="uid://c4p3dne2nv84w" path="res://Terrain/Cliff/CliffPieces/Chapter2Scene.tres" id="55_oqntg"]
 
 [sub_resource type="Gradient" id="Gradient_3fdi5"]
 offsets = PackedFloat32Array(0, 0.35, 0.5, 0.7, 1)
 colors = PackedColorArray(0.22745098, 0.2901961, 0.5019608, 1, 0.22745098, 0.2901961, 0.5019608, 1, 1, 0.7019608, 0.5411765, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o0wmr"]
+shader = ExtResource("43_3o7ty")
 
 [node name="Level" type="Node2D" unique_id=1166824120]
 script = ExtResource("1_gaktt")
@@ -154,6 +158,7 @@ holdTime = 5.5
 position = Vector2(128, 0)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Mountain" unique_id=855504624 node_paths=PackedStringArray("backLayer", "cloudParent")]
+material = SubResource("ShaderMaterial_o0wmr")
 tile_set = ExtResource("32_pf7nj")
 script = ExtResource("34_tse5p")
 pieces = Array[ExtResource("35_33l6c")]([ExtResource("35_t2rts"), ExtResource("36_4j6tw"), ExtResource("38_33l6c"), ExtResource("39_21k0g"), ExtResource("40_21k0g"), ExtResource("54_ply2f")])

@@ -64,6 +64,9 @@ func _process(_delta: float) -> void:
 	if player.cutscene == true:
 		if Input.is_action_pressed("Skip"):
 			cutsceneSkipped = true
+			card.shownChapter = 1
+			SaveManager.request_save()
+			camera.targetZoom = Vector2.ONE
 			player.cutscene = false
 			GameInput.blocked = false
 			Inventory.give_starting_items()
