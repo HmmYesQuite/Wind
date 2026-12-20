@@ -14,7 +14,7 @@ class_name DebrisSpawner
 @export var depthMin: float = 6.0
 @export var depthMax: float = 30.0
 
-@export var cloudLayer: CloudLayer
+
 @export var activeRange: float = 300.0
 
 var spawned: Array[Debris] = []
@@ -37,8 +37,6 @@ func _physics_process(delta: float) -> void:
 			debris.queue_free()
 			spawned.remove_at(i)
 	
-	if cloudLayer != null and absf(cloudLayer.global_position.y - camPos.y) > activeRange:
-		return
 	
 	timer -= delta
 	if timer > 0.0 or spawned.size() >= maxDebris:
@@ -47,22 +45,28 @@ func _physics_process(delta: float) -> void:
 	spawn(camPos, halfView)
 
 
-func layer_at(x: float) -> CloudLayer:
-	if cloudLayer != null:
-		return cloudLayer if cloudLayer.covers_x(x) else null
+func layer_at(x: float, camY: float) -> CloudLayer:
+	var best: CloudLayer = null
+	var bestDistance := activeRange #Best is used to find which one is closest or the most ideal one to render/ update
 	
 	for node in get_tree().get_nodes_in_group("cloudLayers"):
 		var candidate := node as CloudLayer
-		if candidate != null and candidate.covers_x(x):
-			return candidate
-			
-	return null
+		
+		if candidate == null or not candidate.covers_x(x):
+			continue
+		
+		var distance := absf(candidate.global_position.y - camY)
+		if distance < bestDistance:
+			best = candidate
+			bestDistance = distance
+	
+	return best
 
 func spawn(campPos: Vector2, halfView: float) -> void:
 	
 	var side := -1.0 if randf() < 0.6 else 1.0
 	var x := campPos.x + side * (halfView + 16.0)
-	var layer := layer_at(x)
+	var layer := layer_at(x, campPos.y)
 	if layer == null:
 		return
 	var item := pick_item()
