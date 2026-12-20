@@ -32,6 +32,7 @@ func _ready() -> void:
 	
 	
 	rebuild_collision()
+	buildLayer.queue_opaque_map()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -150,6 +151,7 @@ func update_proxies() -> void:
 
 func add_tile(cell: Vector2i, item: ItemData) -> void:
 	buildLayer.set_cell(cell, 0, item.tileCoords)
+	buildLayer.queue_opaque_map()
 	
 	zone_hull.set_cell(cell, 0, item.tileCoords)
 	builtCell[cell] = item
@@ -195,6 +197,7 @@ func break_at(cell: Vector2i) -> ItemData:
 	if builtCell.has(cell):
 		var item: ItemData = builtCell[cell]
 		buildLayer.erase_cell(cell)
+		buildLayer.queue_opaque_map()
 		zone_hull.erase_cell(cell)
 		builtCell.erase(cell)
 		rebuild_collision()
@@ -263,6 +266,7 @@ func load_save(data: Dictionary) -> void:
 	reset_physics_interpolation()
 	
 	buildLayer.tile_map_data = data["tiles"]
+	buildLayer.queue_opaque_map()
 	zone_hull.tile_map_data = data["tiles"]
 	rebuild_collision()
 	clear_my_proxies()

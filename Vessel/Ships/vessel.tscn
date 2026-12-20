@@ -1,27 +1,29 @@
-[gd_scene load_steps=4 format=4 uid="uid://35xtu3rt1vfy"]
+[gd_scene format=4 uid="uid://35xtu3rt1vfy"]
 
 [ext_resource type="Script" uid="uid://cexdi70futl2a" path="res://Vessel/vessel.gd" id="1_tyccu"]
+[ext_resource type="Material" uid="uid://idqvlcq4um0o" path="res://Shaders/lighting_material.tres" id="2_5xvpy"]
 [ext_resource type="TileSet" uid="uid://cfjw2fd8k4mdc" path="res://Assets/wind_tileset.tres" id="2_kdpd7"]
 [ext_resource type="Script" uid="uid://br1n71jxb4du8" path="res://Vessel/Ships/hull_layer.gd" id="3_glfek"]
 
-[node name="Vessel" type="RigidBody2D"]
+[node name="Vessel" type="RigidBody2D" unique_id=1229684278]
 collision_layer = 2
 collision_mask = 11
 can_sleep = false
 freeze_mode = 1
 script = ExtResource("1_tyccu")
 
-[node name="Hull" type="TileMapLayer" parent="."]
+[node name="Hull" type="TileMapLayer" parent="." unique_id=641933625]
+material = ExtResource("2_5xvpy")
 tile_map_data = PackedByteArray("AAD9/wAAAAACAAAAAAACAAAAAAADAAAAAAD+/wAAAAABAAAAAAD//wAAAAABAAAAAAAAAAAAAAABAAAAAAABAAAAAAABAAAAAAD8//f/AAAAAAUAAAD8//j/AAAAAAYAAAD8//n/AAAAAAYAAAD8//r/AAAAAAYAAAD9//f/AAABAAUAAAD+//f/AAABAAUAAAD///f/AAABAAUAAAAAAPf/AAABAAUAAAABAPf/AAABAAUAAAACAPf/AAABAAUAAAADAPf/AAACAAUAAAADAPj/AAACAAYAAAADAPn/AAACAAYAAAADAPr/AAACAAYAAAADAPv/AAACAAcAAAACAPv/AAABAAcAAAABAPv/AAABAAcAAAAAAPv/AAABAAcAAAD///v/AAABAAcAAAD+//v/AAABAAcAAAD9//v/AAABAAcAAAD8//v/AAAAAAcAAAD9//j/AAABAAYAAAD+//j/AAABAAYAAAD///j/AAABAAYAAAAAAPj/AAABAAYAAAABAPj/AAABAAYAAAACAPj/AAABAAYAAAACAPn/AAABAAYAAAABAPn/AAABAAYAAAAAAPn/AAABAAYAAAD///n/AAABAAYAAAD+//n/AAABAAYAAAD9//n/AAABAAYAAAD9//r/AAABAAYAAAD+//r/AAABAAYAAAD///r/AAABAAYAAAAAAPr/AAABAAYAAAABAPr/AAABAAYAAAACAPr/AAABAAYAAAD9//z/AAAAAAEAAAD9//3/AAAAAAEAAAD9//7/AAAAAAEAAAD9////AAAAAAEAAAACAP//AAAAAAEAAAACAP7/AAAAAAEAAAACAP3/AAAAAAEAAAACAPz/AAAAAAEAAAA=")
 tile_set = ExtResource("2_kdpd7")
 collision_enabled = false
 use_kinematic_bodies = true
 script = ExtResource("3_glfek")
 
-[node name="Props" type="Node2D" parent="."]
+[node name="Props" type="Node2D" parent="." unique_id=1985636228]
 
-[node name="Zone" type="SubViewport" parent="."]
+[node name="Zone" type="SubViewport" parent="." unique_id=795226705]
 render_target_update_mode = 0
 
-[node name="ZoneHull" type="TileMapLayer" parent="Zone"]
+[node name="ZoneHull" type="TileMapLayer" parent="Zone" unique_id=1251904362]
 tile_set = ExtResource("2_kdpd7")

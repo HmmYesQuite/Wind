@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://idqvlcq4um0o"]
+
+[ext_resource type="Shader" uid="uid://c2o5xux88j6id" path="res://Shaders/lighting.gdshader" id="1_qo426"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_qo426")
+shader_parameter/dither = 0.75
+shader_parameter/mapCorner = Vector2(0, 0)
+shader_parameter/edgeStrength = 0.75
+shader_parameter/gridTurn = Transform2D(1, 0, 0, 1, 0, 0)
+shader_parameter/gridShift = Vector2(0, 0)
+shader_parameter/sunStrength = 0.2

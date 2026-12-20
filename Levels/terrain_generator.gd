@@ -8,7 +8,7 @@ class_name TerrainGenerator
 @export var fillSource: int = 0
 @export var fillTile := Vector2i(8, 1)
 @onready var buildLayer: HullLayer = self
-@export var backLayer: TileMapLayer
+
 @export var cloudScene: PackedScene
 @export var cloudParent: Node2D
 
@@ -133,6 +133,7 @@ func break_at(cell: Vector2i) -> ItemData:
 	if builtCell.has(cell):
 		var item: ItemData = builtCell[cell]
 		erase_cell(cell)
+		queue_opaque_map()
 		
 		builtCell.erase(cell)
 		
@@ -154,6 +155,7 @@ func item_at(cell: Vector2i) -> ItemData:
 
 func add_tile(cell: Vector2i, item: ItemData) -> void:
 	set_cell(cell, 0, item.tileCoords)
+	queue_opaque_map()
 	builtCell[cell] = item
 
 func place_object(item: ItemData, topLeft: Vector2i) -> Node2D:

@@ -23,6 +23,8 @@ shader_parameter/dither = 0.75
 shader_parameter/opaqueMap = SubResource("ImageTexture_3qocu")
 shader_parameter/mapCorner = Vector2(-42, -16)
 shader_parameter/edgeStrength = 0.75
+shader_parameter/gridTurn = Transform2D(1, 0, 0, 1, 0, 0)
+shader_parameter/gridShift = Vector2(0, 0)
 shader_parameter/sunStrength = 0.2
 
 [sub_resource type="Gradient" id="Gradient_l086v"]
