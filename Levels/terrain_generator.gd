@@ -51,6 +51,8 @@ func generate(genSeed: int) -> void:
 			below = transitions[chapter]
 		
 		
+	make_opaque_map()
+
 func place_pieces(piece: CliffPiece, point: Vector2i, rng: RandomNumberGenerator) -> Vector2i:
 	var topLeft := point - piece.bottomAnchor
 	

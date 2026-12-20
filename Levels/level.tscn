@@ -61,6 +61,7 @@ colors = PackedColorArray(0.22745098, 0.2901961, 0.5019608, 1, 0.22745098, 0.290
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_o0wmr"]
 shader = ExtResource("43_3o7ty")
+shader_parameter/mapCorner = Vector2(0, 0)
 
 [node name="Level" type="Node2D" unique_id=1166824120]
 script = ExtResource("1_gaktt")
