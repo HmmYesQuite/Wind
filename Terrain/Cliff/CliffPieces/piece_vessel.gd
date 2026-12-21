@@ -8,7 +8,7 @@ class_name PieceVessel
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
 		position = position.snapped(Vector2(8, 8))
-		
+		#for tile snapping
 
 
 func _draw() -> void:

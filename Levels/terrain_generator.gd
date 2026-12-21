@@ -11,9 +11,11 @@ class_name TerrainGenerator
 
 @export var cloudScene: PackedScene
 @export var cloudParent: Node2D
+@export var vesselParent: Node2D
 
 var placed: Dictionary[Vector2i, Node2D] = {}
 var builtCell: Dictionary[Vector2i, ItemData] = {}
+var vesselCount := 0
 
 func _ready() -> void:
 	
@@ -24,6 +26,7 @@ func _ready() -> void:
 	var start := Time.get_ticks_msec()
 	generate(1)
 	print("terrain ", Time.get_ticks_msec() - start)
+
 
 func generate(genSeed: int) -> void:
 	clear()
@@ -49,9 +52,9 @@ func generate(genSeed: int) -> void:
 		if chapter < transitions.size():
 			point = place_pieces(transitions[chapter], point, objectRng)
 			below = transitions[chapter]
-		
-		
+	
 	make_opaque_map()
+
 
 func place_pieces(piece: CliffPiece, point: Vector2i, rng: RandomNumberGenerator) -> Vector2i:
 	var topLeft := point - piece.bottomAnchor
@@ -61,16 +64,18 @@ func place_pieces(piece: CliffPiece, point: Vector2i, rng: RandomNumberGenerator
 		backLayer.set_pattern(topLeft + piece.backOffset, piece.backPattern)
 	fill_right(piece, topLeft)
 	spawn_objects(piece,topLeft, rng)
-	
+	spawn_vessels(piece, topLeft, rng)
 	if piece.hasClouds:
 		spawn_clouds(topLeft.y + piece.cloudRow)
 	return topLeft + piece.topAnchor
+
 
 func spawn_clouds(row: int) -> void:
 	var clouds := cloudScene.instantiate() as CloudLayer
 	
 	clouds.position = Vector2(0, row * tile_set.tile_size.y)
 	cloudParent.add_child(clouds)
+
 
 func spawn_objects(piece: CliffPiece, topLeft: Vector2i, rng: RandomNumberGenerator) -> void:
 	for object in piece.objects:
@@ -81,6 +86,24 @@ func spawn_objects(piece: CliffPiece, topLeft: Vector2i, rng: RandomNumberGenera
 		var settings: Dictionary = object.get("settings", {})
 		
 		SaveManager.apply(thing, settings)
+
+
+func spawn_vessels(piece: CliffPiece, topLeft: Vector2i, rng: RandomNumberGenerator) -> void:
+	
+	for entry in piece.vessels:
+		if rng.randf() > entry["chance"]:
+			continue
+		
+		var vessel := entry["scene"].instantiate() as Vessel
+		vesselCount += 1
+		vessel.name = "PieceVessel" + str(vesselCount)
+		vesselParent.add_child(vessel)
+		
+		var cell: Vector2i =  topLeft + entry["cell"]
+		
+		vessel.global_position = to_global(Vector2(cell * tile_set.tile_size))
+		vessel.reset_physics_interpolation()
+
 
 func fill_right(piece: CliffPiece, topLeft: Vector2i) -> void:
 	var size := piece.pattern.get_size()
@@ -95,16 +118,10 @@ func fill_right(piece: CliffPiece, topLeft: Vector2i) -> void:
 		
 		for x in piece.fillRight:
 			set_cell(topLeft + Vector2i(start + x, y), fillSource, fillTile)
-	
+
 
 func choose_piece(below: CliffPiece, rng: RandomNumberGenerator) -> CliffPiece:
-	# later add rules for deciding if the tiles above and to the left fit in.
-	
-	#var leftPiece: CliffPiece = grid.get(slot + Vector2i.LEFT)
-	#var belowPiece: CliffPiece = grid.get(slot + Vector2i.DOWN)
-	
-	
-	return pick_weighted(pieces, rng)
+	return pick_weighted(pieces, rng) #could porbably be removed, old system is not needed
 
 
 func pick_weighted(options: Array[CliffPiece], rng: RandomNumberGenerator) -> CliffPiece:
@@ -153,10 +170,12 @@ func item_at(cell: Vector2i) -> ItemData:
 		return builtCell[cell]
 	return null
 
+
 func add_tile(cell: Vector2i, item: ItemData) -> void:
 	set_cell(cell, 0, item.tileCoords)
 	queue_opaque_map()
 	builtCell[cell] = item
+
 
 func place_object(item: ItemData, topLeft: Vector2i) -> Node2D:
 	var thing: Node2D = item.placeScene.instantiate()
@@ -189,7 +208,8 @@ func to_save() -> Dictionary:
 			objects.append({ "item": item.resource_path, "cell": cell, "data": SaveManager.collect(thing) })
 	
 	return { "built": built, "objects": objects }
-	
+
+
 func load_save(data: Dictionary) -> void:
 	
 	for thing in $Props.get_children():

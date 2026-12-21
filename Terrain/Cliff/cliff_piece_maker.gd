@@ -57,7 +57,18 @@ func bake() -> void:
 		
 		
 		var objects: Array[Dictionary] = []
+		var vessels: Array[Dictionary] = []
+		
 		for marker in layer.get_children():
+			
+			var ship := marker as PieceVessel
+			if ship != null:
+				vessels.append({
+					"scene": ship.scene, 
+					"cell": layer.local_to_map(ship.position) - rect.position, 
+					"chance": ship.chance,
+					})
+				continue
 			var object := marker as PieceObject
 			
 			if object == null or object.item == null:
@@ -74,6 +85,7 @@ func bake() -> void:
 				"settings": settings.duplicate(),
 			})
 		piece.objects = objects
+		piece.vessels = vessels
 		
 		ResourceSaver.save(piece, fileName)
 		

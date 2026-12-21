@@ -154,15 +154,16 @@ holdTime = 5.5
 [node name="Mountain" type="Node2D" parent="." unique_id=262829705]
 position = Vector2(128, 0)
 
-[node name="TileMapLayer" type="TileMapLayer" parent="Mountain" unique_id=855504624 node_paths=PackedStringArray("cloudParent", "backLayer")]
+[node name="TileMapLayer" type="TileMapLayer" parent="Mountain" unique_id=855504624 node_paths=PackedStringArray("cloudParent", "vesselParent", "backLayer")]
 material = ExtResource("43_3o7ty")
 tile_set = ExtResource("32_pf7nj")
 script = ExtResource("34_tse5p")
 pieces = Array[ExtResource("35_33l6c")]([ExtResource("35_t2rts"), ExtResource("36_4j6tw"), ExtResource("38_33l6c"), ExtResource("39_21k0g"), ExtResource("40_21k0g"), ExtResource("54_ply2f")])
-chapterPieces = Array[int]([3, 3])
+chapterPieces = Array[int]([8, 6])
 transitions = Array[ExtResource("35_33l6c")]([ExtResource("55_oqntg")])
 cloudScene = ExtResource("17_eod1j")
 cloudParent = NodePath("../../Atmosphere")
+vesselParent = NodePath("../../Vessels")
 backLayer = NodePath("../Back")
 
 [node name="Props" type="Node2D" parent="Mountain/TileMapLayer" unique_id=1784093196]
@@ -181,5 +182,7 @@ sleepTime = 4.0
 sleepZoom = Vector2(1.5, 1.5)
 lookDelay = 4.0
 hotbarUi = NodePath("../HotbarUI")
+
+[node name="Vessels" type="Node2D" parent="." unique_id=1497023329]
 
 [editable path="StarterShip"]

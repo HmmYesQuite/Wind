@@ -17,36 +17,38 @@ var current_velocity:Vector2 = Vector2.ZERO
 var collisionPolys: Array[CollisionPolygon2D] = []
 var balloonLift: float = 0.0
 
-var propCount: int = 0
+@export_storage var liftTrim: float = 0.0
 
+var propCount: int = 0
 
 var placed: Dictionary[Vector2i, Node2D] = {}
 var builtCell: Dictionary[Vector2i, ItemData] = {}
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
 	add_to_group("vessels")
 	add_to_group("persist")
 	zone_hull.tile_set = buildLayer.tile_set
 	zone_hull.tile_map_data = buildLayer.tile_map_data # Copies every tile from the visible Hull into the ZoneHull
 	
-	
 	rebuild_collision()
 	buildLayer.queue_opaque_map()
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-
 func _physics_process(delta: float) -> void:
+	if liftTrim == 0.0:
+		balance_lift()
+	
 	update_proxies()
 	
-	
+
 
 func get_zone_bounds() -> Rect2:
 	var tile_rect := zone_hull.get_used_rect() # smallest rect that fits tiles
 	var tile_size := Vector2(zone_hull.tile_set.tile_size)
 	var bounds := Rect2(Vector2(tile_rect.position) * tile_size, Vector2(tile_rect.size) * tile_size)
 	return bounds.grow_individual(8, 64, 8, 8) # Need to find way to auto gen this bit
+
 
 func rebuild_collision() -> void:
 	
@@ -60,7 +62,6 @@ func rebuild_collision() -> void:
 		var tileData := buildLayer.get_cell_tile_data(cell)
 		if tileData == null:
 			continue
-		
 		
 		var scaledLift: float = 0.0
 		if tileData.get_custom_data("lift") > 0:
@@ -86,7 +87,16 @@ func get_lift_multiplier() -> float:
 	for burner: hotair_burner in get_tree().get_nodes_in_group("burners"):
 		if burner.vessel == self:
 			extra += burner.currentLift - 1.0 # if default is changed make sure to change this
-	return maxf(1.0 + extra, 0.0)
+	return maxf(liftTrim + extra, 0.0)
+
+
+func balance_lift() -> void:
+	if balloonLift <= 0:
+		liftTrim = 1.0
+		return
+	
+	var density: float = Wind.get_air_density_at(global_position)
+	liftTrim = mass/ (balloonLift * density)
 
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
@@ -109,7 +119,8 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	state.angular_velocity += (-tilt * rightingStrength - state.angular_velocity * rightingDamping) * dt
 	
 	current_velocity = state.linear_velocity
-	
+
+
 func make_proxy(source: Vessel) -> AnimatableBody2D:
 	var proxy := AnimatableBody2D.new()
 	proxy.sync_to_physics = false
@@ -121,12 +132,13 @@ func make_proxy(source: Vessel) -> AnimatableBody2D:
 	proxy.transform = global_transform.affine_inverse() * source.global_transform
 	zone.add_child(proxy)
 	return proxy
-	
+
+
 func clear_proxies() -> void:
 	for proxy in proxies.values():
 		proxy.queue_free()
 	proxies.clear()
-	
+
 
 func update_proxies() -> void:
 	if propCount == 0:
@@ -157,8 +169,6 @@ func add_tile(cell: Vector2i, item: ItemData) -> void:
 	builtCell[cell] = item
 	rebuild_collision()
 	clear_my_proxies()
-	
-	
 
 
 func place_object(item: ItemData, topLeft: Vector2i) -> Node2D:
@@ -204,8 +214,8 @@ func break_at(cell: Vector2i) -> ItemData:
 		clear_my_proxies()
 		return item
 	
-	
 	return null
+
 
 func item_at(cell: Vector2i) -> ItemData:
 	
@@ -227,7 +237,6 @@ func get_thrust() -> float:
 			total += propeller.get_push()
 	
 	return total / mass
-
 
 
 func save_key() -> String:
@@ -259,6 +268,7 @@ func to_save() -> Dictionary:
 		"position": position,
 		"rotation": rotation,
 	}
+
 
 func load_save(data: Dictionary) -> void:
 	position = data["position"]
