@@ -39,6 +39,20 @@ Pressing F3 will skip ahead a bit in the day.
 
 
 Most recent devlog summary:
+WEEK 9:
+
+Changes:
+
+Edge lighting - New lighting shader for the cliff and the vessels. Tiles facing light such as the sun or a lantern will now have a colored glow on their edge; it fades the farther it is from the source. It updates when blocks are placed or broken. It also correctly rotates itself with the ship's tilt if needed.
+
+Terrain - The cliff generation now gets split into chapters; each chapter has a set number of pieces that spawn in between them. Transition pieces mark where a new chapter starts, and they can change which tiles spawn. The terrain also has background tiles for stuff like rock and wood. The terrain can also spawn new cloud layers. Certain terrain pieces can also spawn ships; they spawn with the correct lift to stay afloat.
+
+Intro - Intro can now be skipped by pressing the Enter key.\
+
+Art - Reworked the texturing of the rock, also made some new wood colors. Made a wooden cabin tileset, not used in game yet.
+
+Bugs - Fixed a problem with the intro cutscene not getting saved; also, the position wouldn't be saved if the player was not on a ship.
+
 WEEK 8:
 
 Changes:
