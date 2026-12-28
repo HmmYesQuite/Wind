@@ -62,6 +62,9 @@
 offsets = PackedFloat32Array(0, 0.35, 0.5, 0.7, 1)
 colors = PackedColorArray(0.22745098, 0.2901961, 0.5019608, 1, 0.22745098, 0.2901961, 0.5019608, 1, 1, 0.7019608, 0.5411765, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_n3ayw"]
+light_mode = 1
+
 [sub_resource type="Gradient" id="Gradient_oqntg"]
 colors = PackedColorArray(1, 1, 1, 0, 0.7541437, 0.8634428, 1, 0.795)
 
@@ -80,15 +83,15 @@ width = 1
 height = 4
 fill_to = Vector2(0, 1)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_oqntg"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n3ayw"]
 resource_local_to_scene = true
 shader = ExtResource("23_ply2f")
 shader_parameter/dither = 0.75
 shader_parameter/mapCorner = Vector2(0, 0)
-shader_parameter/edgeStrength = 0.75
+shader_parameter/edgeStrength = 1.6000000760000002
 shader_parameter/gridTurn = Transform2D(1, 0, 0, 1, 0, 0)
 shader_parameter/gridShift = Vector2(0, 0)
-shader_parameter/sunStrength = 0.2
+shader_parameter/sunStrength = 0.10000000475
 
 [node name="Level" type="Node2D" unique_id=1166824120]
 script = ExtResource("1_gaktt")
@@ -153,6 +156,7 @@ colors = SubResource("Gradient_3fdi5")
 
 [node name="Rain" type="CPUParticles2D" parent="Atmosphere" unique_id=1564631673]
 z_index = -2
+material = SubResource("CanvasItemMaterial_n3ayw")
 emitting = false
 amount = 500
 texture = SubResource("GradientTexture2D_oqntg")
@@ -167,6 +171,7 @@ script = ExtResource("19_oqntg")
 
 [node name="RainFar" type="CPUParticles2D" parent="Atmosphere" unique_id=722814736]
 z_index = -6
+material = SubResource("CanvasItemMaterial_n3ayw")
 emitting = false
 amount = 300
 texture = SubResource("GradientTexture2D_n3ayw")
@@ -182,6 +187,7 @@ script = ExtResource("19_oqntg")
 
 [node name="Splashes" type="CPUParticles2D" parent="Atmosphere" unique_id=1365126627]
 z_index = 1
+material = SubResource("CanvasItemMaterial_n3ayw")
 emitting = false
 amount = 200
 lifetime = 0.25
@@ -222,7 +228,7 @@ target = NodePath("../PlayerVisual")
 [node name="StarterShip" parent="." unique_id=1304830959 groups=["persist"] instance=ExtResource("21_1sae0")]
 
 [node name="Hull" parent="StarterShip" index="0" unique_id=641933625]
-material = SubResource("ShaderMaterial_oqntg")
+material = SubResource("ShaderMaterial_n3ayw")
 
 [node name="PlayerBody" parent="StarterShip/Zone" parent_id_path=PackedInt32Array(1304830959, 795226705) index="1" unique_id=1155073749 node_paths=PackedStringArray("visual") instance=ExtResource("4_uhyyw")]
 process_physics_priority = 1

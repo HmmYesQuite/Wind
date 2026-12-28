@@ -3,6 +3,10 @@ extends CPUParticles2D
 @export var rainSlant := 0.4
 @export var startsAt := 0.0 
 
+@onready var dayNight : DayNight = get_tree().get_first_node_in_group("day_night")
+
+
+
 func _physics_process(delta: float) -> void:
 	var camera := get_viewport().get_camera_2d()
 	
@@ -18,4 +22,5 @@ func _physics_process(delta: float) -> void:
 	modulate.a = smoothstep(startsAt, startsAt + 0.5, Weather.weather)
 	emitting = true if Weather.weather > startsAt else false
 	direction = Vector2(lean, 1)
+	self_modulate = Color(0.5, 0.55, 0.7).lerp(Color.WHITE, dayNight.sunHeight)
 	

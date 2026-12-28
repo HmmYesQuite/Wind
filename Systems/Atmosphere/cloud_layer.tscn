@@ -13,3 +13,5 @@ cloudTextures = Array[Texture2D]([ExtResource("2_73pya"), ExtResource("3_dgtd2")
 cloudSpacing = 32.0
 cloudScale = 2.0
 waveLength = 240.0
+backRise = 24.0
+backFade = 0.7

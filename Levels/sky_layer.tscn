@@ -8,7 +8,7 @@ shader = ExtResource("1_as8s8")
 shader_parameter/rectSize = Vector2(160, 90)
 shader_parameter/horizonY = 75.0
 shader_parameter/dither = 0.750000035625
-shader_parameter/skySteps = 4
+shader_parameter/skySteps = 6
 shader_parameter/topColor = Color(0.13333334, 0.6156863, 0.9490196, 1)
 shader_parameter/horizonColor = Color(0.43137255, 0.7176471, 0.8901961, 1)
 shader_parameter/sunPos = Vector2(40, 40)
@@ -16,8 +16,11 @@ shader_parameter/glowColor = Color(1, 1, 1, 1)
 shader_parameter/glowRadius = 40.0
 shader_parameter/sunRadius = 5.0
 shader_parameter/sunColor = Color(1, 1, 0.8, 1)
-shader_parameter/horizonFade = 4.0
+shader_parameter/horizonFade = 12.0000005225
 shader_parameter/starAmount = 0.006
+shader_parameter/starCool = Color(0.62, 0.75, 1, 1)
+shader_parameter/starWarm = Color(1, 0.85, 0.66, 1)
+shader_parameter/bigStarAmount = 0.0005
 
 [sub_resource type="Gradient" id="Gradient_3skxm"]
 offsets = PackedFloat32Array(0, 0.35, 0.5, 0.7, 1)

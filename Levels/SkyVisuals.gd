@@ -44,8 +44,8 @@ func _process(_delta: float) -> void:
 	RenderingServer.global_shader_parameter_set("sunDir", toSun)
 	
 	shaderMaterial.set_shader_parameter("sunColor", tintWeather(Color(1,1,0.8)))
-	shaderMaterial.set_shader_parameter("starAmount", 0.006 * (1.0 - Weather.weather))
-	shaderMaterial.set_shader_parameter("bigStarAmount", 0.0005 * (1.0 - Weather.weather))
+	shaderMaterial.set_shader_parameter("starAmount", 0.015 * (1.0 - Weather.weather))
+	shaderMaterial.set_shader_parameter("bigStarAmount", 0.0015 * (1.0 - Weather.weather))
 	
 	
 func tintWeather(tint: Color) -> Color:

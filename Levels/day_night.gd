@@ -23,7 +23,7 @@ func _process(delta: float) -> void:
 	
 	sunAngle = time * TAU + sunOffset
 	sunHeight = (sin(sunAngle) + 1.0) / 2.0
-	color = colors.sample(sunHeight) * Color.WHITE.lerp(Color(0.7, 0.75, 0.85), Weather.weather)
+	color = colors.sample(sunHeight) * Color.WHITE.lerp(Color(0.7, 0.75, 0.85), Weather.weather * sunHeight)
 
 func _ready() -> void:
 	add_to_group("persist")
