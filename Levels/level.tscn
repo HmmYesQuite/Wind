@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://bnoqqlu8p3g83" path="res://UI/hotbar_ui.tscn" id="17_lybtp"]
 [ext_resource type="Script" uid="uid://bw6ecmq5tpvie" path="res://Props/Debris/debris_spawner.gd" id="18_jmcc3"]
 [ext_resource type="Script" uid="uid://bx4s8uqq5gh5e" path="res://Items/item_data.gd" id="19_fw3l5"]
+[ext_resource type="Script" uid="uid://0jlbbyni7fle" path="res://Levels/rain.gd" id="19_oqntg"]
 [ext_resource type="Resource" uid="uid://dcy6x8jp2bpb2" path="res://Items/Resources/Stick.tres" id="20_twn60"]
 [ext_resource type="PackedScene" uid="uid://q5cvbkhefjp6" path="res://Vessel/Ships/starter_ship.tscn" id="21_1sae0"]
 [ext_resource type="Resource" uid="uid://7yxu6xtpsu3k" path="res://Items/Resources/String.tres" id="21_nflnv"]
@@ -24,6 +25,7 @@
 [ext_resource type="Resource" uid="uid://c6bi3r0yi8xmq" path="res://Items/Resources/Wood Plank.tres" id="22_o8jhj"]
 [ext_resource type="PackedScene" uid="uid://dwqyr2rdn3bd4" path="res://UI/inventory_ui.tscn" id="23_1sae0"]
 [ext_resource type="Resource" uid="uid://2rrxkygd64qi" path="res://Items/Uniques/Pocket Watch.tres" id="23_nflnv"]
+[ext_resource type="Shader" uid="uid://c2o5xux88j6id" path="res://Shaders/lighting.gdshader" id="23_ply2f"]
 [ext_resource type="Resource" uid="uid://b5ppq8nujfruu" path="res://Items/Uniques/Unique Coin.tres" id="24_3kmy4"]
 [ext_resource type="Script" uid="uid://cdsdqso1ljom5" path="res://Levels/day_night.gd" id="30_3fdi5"]
 [ext_resource type="Script" uid="uid://ckjts2sxaj8xq" path="res://Items/recipe.gd" id="30_ply2f"]
@@ -58,6 +60,16 @@
 [sub_resource type="Gradient" id="Gradient_3fdi5"]
 offsets = PackedFloat32Array(0, 0.35, 0.5, 0.7, 1)
 colors = PackedColorArray(0.22745098, 0.2901961, 0.5019608, 1, 0.22745098, 0.2901961, 0.5019608, 1, 1, 0.7019608, 0.5411765, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oqntg"]
+resource_local_to_scene = true
+shader = ExtResource("23_ply2f")
+shader_parameter/dither = 0.75
+shader_parameter/mapCorner = Vector2(0, 0)
+shader_parameter/edgeStrength = 0.75
+shader_parameter/gridTurn = Transform2D(1, 0, 0, 1, 0, 0)
+shader_parameter/gridShift = Vector2(0, 0)
+shader_parameter/sunStrength = 0.2
 
 [node name="Level" type="Node2D" unique_id=1166824120]
 script = ExtResource("1_gaktt")
@@ -99,6 +111,18 @@ position = Vector2(0, 96)
 script = ExtResource("30_3fdi5")
 colors = SubResource("Gradient_3fdi5")
 
+[node name="Rain" type="CPUParticles2D" parent="Atmosphere" unique_id=1564631673]
+z_index = -2
+emitting = false
+amount = 250
+emission_shape = 3
+emission_rect_extents = Vector2(200, 4)
+particle_flag_align_y = true
+gravity = Vector2(0, 0)
+initial_velocity_min = 220.0
+initial_velocity_max = 260.0
+script = ExtResource("19_oqntg")
+
 [node name="SkyLayer" parent="." unique_id=1731507760 instance=ExtResource("22_3o7ty")]
 
 [node name="LightLayer" type="CanvasLayer" parent="." unique_id=141555317]
@@ -124,7 +148,10 @@ target = NodePath("../PlayerVisual")
 
 [node name="StarterShip" parent="." unique_id=1304830959 groups=["persist"] instance=ExtResource("21_1sae0")]
 
-[node name="PlayerBody" parent="StarterShip/Zone" index="1" unique_id=1155073749 node_paths=PackedStringArray("visual") instance=ExtResource("4_uhyyw")]
+[node name="Hull" parent="StarterShip" index="0" unique_id=641933625]
+material = SubResource("ShaderMaterial_oqntg")
+
+[node name="PlayerBody" parent="StarterShip/Zone" parent_id_path=PackedInt32Array(1304830959, 795226705) index="1" unique_id=1155073749 node_paths=PackedStringArray("visual") instance=ExtResource("4_uhyyw")]
 process_physics_priority = 1
 position = Vector2(0, -8)
 visual = NodePath("../../../PlayerVisual")
