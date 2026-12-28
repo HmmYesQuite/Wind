@@ -47,6 +47,7 @@ func get_direction_at(pos: Vector2) -> float:
 	return clamp(windDirection * directionBoost, -1.0, 1.0)
 func get_wind_at(pos: Vector2) -> Vector2:
 	var windSpeed: float = get_direction_at(pos) * get_strength_at(pos) * maxWindSpeed * windScale
+	windSpeed *= lerpf(1, 3, Weather.weather) #higher wind speeds when storming. Might adjust values or make them params later
 	return Vector2(windSpeed, 0)
 
 

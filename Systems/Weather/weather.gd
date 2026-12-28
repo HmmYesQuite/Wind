@@ -4,10 +4,37 @@ var weather := 0.0
 var targetWeather := 0.0
 var weatherFadeTime := 8.0
 
+var noise := FastNoiseLite.new()
+var weatherSeed := 1
+var time: float = 0.0
+var rainStart := 0.2
+var rainFull := 0.6 #both used so its not allways very slightly raining or raining super hard
+var chanceBonus := 0.0 #for when other factors contribute to it raining, such as a part of the world that rains more than others.
+var forceWeather: bool = false
+
+
+func _ready() -> void:
+	noise.seed = weatherSeed
+	
+	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	noise.seed = randi()
+	noise.frequency = 0.005
+	noise.fractal_type = FastNoiseLite.FRACTAL_NONE # to limit small storms
 
 func _process(delta: float) -> void:
+	
+	time += delta
+	
+	var weatherNoise := noise.get_noise_1d(time) + chanceBonus
+	
+	targetWeather = smoothstep(rainStart, rainFull, weatherNoise)
+	
 	if GameInput.is_action_just_pressed("debug_weather"):
-		targetWeather = targetWeather * -1 + 1 #invert script
+		forceWeather = not forceWeather #invert script
+	
+	if forceWeather:
+		targetWeather = 1
+	
 	
 	weather = move_toward(weather, targetWeather, delta / weatherFadeTime)
 	
