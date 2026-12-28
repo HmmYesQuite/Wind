@@ -61,6 +61,24 @@
 offsets = PackedFloat32Array(0, 0.35, 0.5, 0.7, 1)
 colors = PackedColorArray(0.22745098, 0.2901961, 0.5019608, 1, 0.22745098, 0.2901961, 0.5019608, 1, 1, 0.7019608, 0.5411765, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 
+[sub_resource type="Gradient" id="Gradient_oqntg"]
+colors = PackedColorArray(1, 1, 1, 0, 0.7541437, 0.8634428, 1, 0.795)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_oqntg"]
+gradient = SubResource("Gradient_oqntg")
+width = 1
+height = 7
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_n3ayw"]
+colors = PackedColorArray(1, 1, 1, 0, 0.7541437, 0.8634428, 1, 0.43400002)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_n3ayw"]
+gradient = SubResource("Gradient_n3ayw")
+width = 1
+height = 4
+fill_to = Vector2(0, 1)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oqntg"]
 resource_local_to_scene = true
 shader = ExtResource("23_ply2f")
@@ -114,13 +132,30 @@ colors = SubResource("Gradient_3fdi5")
 [node name="Rain" type="CPUParticles2D" parent="Atmosphere" unique_id=1564631673]
 z_index = -2
 emitting = false
-amount = 250
+amount = 500
+texture = SubResource("GradientTexture2D_oqntg")
 emission_shape = 3
 emission_rect_extents = Vector2(200, 4)
 particle_flag_align_y = true
+spread = 0.0
 gravity = Vector2(0, 0)
 initial_velocity_min = 220.0
 initial_velocity_max = 260.0
+script = ExtResource("19_oqntg")
+
+[node name="RainFar" type="CPUParticles2D" parent="Atmosphere" unique_id=722814736]
+z_index = -6
+emitting = false
+amount = 300
+texture = SubResource("GradientTexture2D_n3ayw")
+lifetime = 1.5999999999999999
+emission_shape = 3
+emission_rect_extents = Vector2(200, 4)
+particle_flag_align_y = true
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 130.0
+initial_velocity_max = 140.0
 script = ExtResource("19_oqntg")
 
 [node name="SkyLayer" parent="." unique_id=1731507760 instance=ExtResource("22_3o7ty")]
