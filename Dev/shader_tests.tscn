@@ -52,10 +52,10 @@ texture = SubResource("GradientTexture2D_wekw6")
 texture_scale = 2.0
 
 [node name="SkyLayer" parent="." unique_id=1731507760 instance=ExtResource("3_vprty")]
+visible = false
 offset = Vector2(-200, -100)
 scale = Vector2(2, 2)
 transform = Transform2D(2, 0, 0, 2, -200, -100)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=271141764]
-visible = false
 color = Color(0.296615, 0.33797404, 0.44650435, 1)
