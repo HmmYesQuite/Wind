@@ -6,18 +6,22 @@ var weatherFadeTime := 8.0
 
 var noise := FastNoiseLite.new()
 var weatherSeed := 1
-var time: float = 0.0
+@export_storage var time: float = 0.0
 var rainStart := 0.2
 var rainFull := 0.6 #both used so its not allways very slightly raining or raining super hard
 var chanceBonus := 0.0 #for when other factors contribute to it raining, such as a part of the world that rains more than others.
 var forceWeather: bool = false
 
 
+
 func _ready() -> void:
+	
+	add_to_group("persist")
+	
 	noise.seed = weatherSeed
 	
 	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
-	noise.seed = randi()
+	
 	noise.frequency = 0.005
 	noise.fractal_type = FastNoiseLite.FRACTAL_NONE # to limit small storms
 
@@ -39,3 +43,10 @@ func _process(delta: float) -> void:
 	weather = move_toward(weather, targetWeather, delta / weatherFadeTime)
 	
 	
+
+func save_key() -> String:
+	return String("weather")
+
+func reset() -> void:
+	time = 0
+	weather = 0
