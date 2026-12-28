@@ -1,7 +1,7 @@
 extends CPUParticles2D
 
-@export var rainSlant := 0.04
-
+@export var rainSlant := 0.4
+@export var startsAt := 0.0 
 
 func _physics_process(delta: float) -> void:
 	var camera := get_viewport().get_camera_2d()
@@ -10,10 +10,12 @@ func _physics_process(delta: float) -> void:
 		return
 	
 	var center := camera.get_screen_center_position()
-	global_position = center + Vector2(0, -80)
+	var lean := clampf((Wind.get_wind_at(center).x * rainSlant), -0.8, 0.8) # so rain that is tilted is adjusted ofscreen, so the corners dont look strange
+	
+	global_position = center + Vector2(-lean * 80, -80)
 	
 	
-	modulate.a = Weather.weather
-	emitting = true if Weather.weather > 0 else false
-	direction = Vector2(Wind.get_wind_at(center).x * rainSlant, 1)
+	modulate.a = smoothstep(startsAt, startsAt + 0.5, Weather.weather)
+	emitting = true if Weather.weather > startsAt else false
+	direction = Vector2(lean, 1)
 	

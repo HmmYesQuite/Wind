@@ -6,7 +6,7 @@ var weatherFadeTime := 8.0
 
 var noise := FastNoiseLite.new()
 var weatherSeed := 1
-@export_storage var time: float = 0.0
+@export_storage var time: float = 0.0 #Not sure if this is set to the actual game time, probably should sync it up just for simplicity
 var rainStart := 0.2
 var rainFull := 0.6 #both used so its not allways very slightly raining or raining super hard
 var chanceBonus := 0.0 #for when other factors contribute to it raining, such as a part of the world that rains more than others.

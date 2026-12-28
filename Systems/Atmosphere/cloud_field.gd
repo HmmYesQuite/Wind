@@ -19,6 +19,9 @@ class_name  CloudField
 
 @export var maxBlur: float = 3.0
 @export var frontBlur: float = 2.0
+
+@export var weatherOnly: bool = false
+
 var blurShader := preload("res://Shaders/cloud_blur.gdshader")
 
 @export_group("Near (depth 0)")
@@ -83,6 +86,10 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	
 	modulate = Color.WHITE.lerp(tintColor, tintAmount)
+	
+	if weatherOnly:
+		modulate.a = smoothstep(0.2, 1.0, Weather.weather)
+	
 	var camera := get_viewport().get_camera_2d()
 	if camera == null or cloudTextures.is_empty():
 		return

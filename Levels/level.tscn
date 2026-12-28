@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://bw6ecmq5tpvie" path="res://Props/Debris/debris_spawner.gd" id="18_jmcc3"]
 [ext_resource type="Script" uid="uid://bx4s8uqq5gh5e" path="res://Items/item_data.gd" id="19_fw3l5"]
 [ext_resource type="Script" uid="uid://0jlbbyni7fle" path="res://Levels/rain.gd" id="19_oqntg"]
+[ext_resource type="Script" uid="uid://cx424axw0wn4j" path="res://Levels/splashes.gd" id="20_n3ayw"]
 [ext_resource type="Resource" uid="uid://dcy6x8jp2bpb2" path="res://Items/Resources/Stick.tres" id="20_twn60"]
 [ext_resource type="PackedScene" uid="uid://q5cvbkhefjp6" path="res://Vessel/Ships/starter_ship.tscn" id="21_1sae0"]
 [ext_resource type="Resource" uid="uid://7yxu6xtpsu3k" path="res://Items/Resources/String.tres" id="21_nflnv"]
@@ -67,11 +68,11 @@ colors = PackedColorArray(1, 1, 1, 0, 0.7541437, 0.8634428, 1, 0.795)
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_oqntg"]
 gradient = SubResource("Gradient_oqntg")
 width = 1
-height = 7
+height = 8
 fill_to = Vector2(0, 1)
 
 [sub_resource type="Gradient" id="Gradient_n3ayw"]
-colors = PackedColorArray(1, 1, 1, 0, 0.7541437, 0.8634428, 1, 0.43400002)
+colors = PackedColorArray(1, 1, 1, 0, 0.4632302, 0.7050745, 0.99999934, 0.43400002)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_n3ayw"]
 gradient = SubResource("Gradient_n3ayw")
@@ -122,6 +123,27 @@ farParallax = 0.01
 farFade = 0.6
 distantChance = 0.0
 
+[node name="StormClouds" type="Node2D" parent="Atmosphere" unique_id=16468748]
+script = ExtResource("2_t2u7g")
+cloudTextures = Array[Texture2D]([ExtResource("3_dvejp"), ExtResource("4_3hgmi"), ExtResource("5_vmy0u"), ExtResource("6_jjxhf"), ExtResource("7_lybtp"), ExtResource("8_wjjle")])
+cloudLayers = Array[int]([0, 0, 1, 1, 1, 0])
+tintColor = Color(0.61960787, 0.65882355, 0.7411765, 1)
+tintAmount = 1.0
+cloudCount = 26
+windMultiplier = 12.0
+maxBlur = 0.0
+frontBlur = 1.0
+weatherOnly = true
+nearScale = 1.5
+nearZ = -3
+farScale = 0.7
+farParallax = 0.4
+farDrift = 0.62
+farFade = 0.6
+farZ = -4
+frontChance = 0.0
+distantChance = 0.0
+
 [node name="CloudLayer" parent="Atmosphere" unique_id=697056835 instance=ExtResource("17_eod1j")]
 position = Vector2(0, 96)
 
@@ -157,6 +179,22 @@ gravity = Vector2(0, 0)
 initial_velocity_min = 130.0
 initial_velocity_max = 140.0
 script = ExtResource("19_oqntg")
+
+[node name="Splashes" type="CPUParticles2D" parent="Atmosphere" unique_id=1365126627]
+z_index = 1
+emitting = false
+amount = 200
+lifetime = 0.25
+emission_shape = 4
+emission_points = PackedVector2Array()
+emission_colors = PackedColorArray()
+direction = Vector2(0, -1)
+spread = 60.0
+gravity = Vector2(0, 160)
+initial_velocity_min = 15.0
+initial_velocity_max = 30.0
+color = Color(0.9383231, 0.9629821, 0.9999998, 0.8)
+script = ExtResource("20_n3ayw")
 
 [node name="SkyLayer" parent="." unique_id=1731507760 instance=ExtResource("22_3o7ty")]
 
