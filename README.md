@@ -39,19 +39,36 @@ Pressing F3 will skip ahead a bit in the day.
 
 
 Most recent devlog summary:
+
+WEEK 10:
+
+Changes:
+
+Weather - New weather system with a variable that goes from 0 to 1. 1 being fully stormy, 0 being no weather. Weather comes from a seeded noise map so it slowly goes up and down. It uses the world seed so all weather is the same if you put in the same seed. Weather gets saved in the save file. Wind gets stronger depending on how stormy it is. The wind affects the rain particles. Pressing F4 will force a storm to show up; pressing it again will toggle it off.
+
+Rain - Two layers of particle rain spawners. One is closer; the other is further back for depth. Rain makes a splash effect when it hits the top of a surface. Only works from straight down; it doesn't spawn on block sides yet, even if rain is leaning.
+
+Sky - When there is weather, the sky gets tinted gray, as well as the sun. The nights don't get as much darker, but stay gray.  A new cloud layer is made specifically for storm clouds that are much darker.
+
+Visuals - Some visual tweaks to the lanterns and tile shader to make the lights brighter, but balance it by turning the sun brightness down.
+
+
+
 WEEK 9:
 
 Changes:
 
 Edge lighting - New lighting shader for the cliff and the vessels. Tiles facing light such as the sun or a lantern will now have a colored glow on their edge; it fades the farther it is from the source. It updates when blocks are placed or broken. It also correctly rotates itself with the ship's tilt if needed.
 
-Terrain - The cliff generation now gets split into chapters; each chapter has a set number of pieces that spawn in between them. Transition pieces mark where a new chapter starts, and they can change which tiles spawn. The terrain also has background tiles for stuff like rock and wood. The terrain can also spawn new cloud layers. Certain terrain pieces can also spawn ships; they spawn with the correct lift to stay afloat.
+Terrain - The cliff generation now gets split into chapters; each chapter has a set number of pieces that spawn in between them. The transition pieces are where a new chapter will start, and it could change what tiles spawn. The terrain also has background tiles for stuff like rock and wood. The terrain can also spawn new cloud layers. Ships can also be spawned by certain terrain pieces; they spawn with the correct lift to stay afloat.
 
 Intro - Intro can now be skipped by pressing the Enter key.\
 
 Art - Reworked the texturing of the rock, also made some new wood colors. Made a wooden cabin tileset, not used in game yet.
 
 Bugs - Fixed a problem with the intro cutscene not getting saved; also, the position wouldn't be saved if the player was not on a ship.
+
+
 
 WEEK 8:
 
@@ -66,8 +83,8 @@ Moving to PC: Moved the game from my Mac to my pc; had to make some changes to t
 Art: Plenty of artwork was made for next week for things like foliage, new rock types, and more wood pieces.
 
 
-WEEK 7:
 
+WEEK 7:
 Changes:
 
 Chapter 1 - There is now an intro cutscene. The player starts asleep on the ship, then wakes up and stands, and then they can walk around. Then the camera pans to the chapter title card, and after it fades, the main game starts. The cutscene has two custom animations for the player: Sleeping and waking up.
@@ -81,6 +98,7 @@ Propeller - A new placable propeller pushes the ship in the opposite direction. 
 Terrain - New cliff piece builder tool, makes it easier to make a lot of pieces. It also lets me put objects in the pieces and choose the data.
 
 Clouds - Improved them by making them cover the whole sky vertically instead of just horizontally. They also leave and enter the screen slightly better.
+
 
 
 WEEK 6:
